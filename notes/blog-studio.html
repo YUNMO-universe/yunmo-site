@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var stored = localStorage.getItem("yunmo-theme-v2");
+        var theme = stored === "dark" || stored === "light" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>把博客搬进一座本地优先的工作台 — 云墨</title>
+  <meta name="description" content="为什么想要一个能把写作、整理和发布放在一起，却不把内容锁在云端的工作台。">
+  <meta name="author" content="云墨">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="把博客搬进一座本地优先的工作台">
+  <meta property="og:description" content="为什么想要一个能把写作、整理和发布放在一起，却不把内容锁在云端的工作台。">
+  <meta property="og:image" content="../assets/img/og-site.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header site-header--solid">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="云墨 · 首页">
+        <img class="brand__mark" src="../assets/img/mark.png" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">云墨</span>
+          <span class="brand__sub">YUNMO / UNIVERSE</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../works.html">作品</a>
+        <a href="../notes.html" aria-current="page">手记</a>
+        <a class="nav-music" href="../music.html"><span class="nav-music__dot" aria-hidden="true"></span>音乐 · 酷狗</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="site-header__tools">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </button>
+        <details class="mobile-nav">
+          <summary>菜单</summary>
+          <nav class="mobile-menu" aria-label="移动端导航">
+            <a href="../index.html">首页 <small>Index</small></a>
+            <a href="../works.html">作品 <small>Work</small></a>
+            <a href="../notes.html" aria-current="page">手记 <small>Notes</small></a>
+            <a href="../music.html">音乐 · 酷狗 <small>Sound</small></a>
+            <a href="../about.html">关于 <small>About</small></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article-page">
+      <div class="container">
+        <header class="article-head">
+          <div class="article-head__meta">
+            <time datetime="2026-12-16">2026.12.16</time>
+            <span>项目志</span>
+            <span>4 min read</span>
+            <a href="../works.html#blogstudio">云墨博客工作台</a>
+          </div>
+          <h1 class="article-head__title">把博客搬进一座<br>本地优先的工作台</h1>
+          <p class="article-head__dek">为什么我想要一个能把写作、整理和发布放在一起，却不把内容锁在云端的工作台。</p>
+        </header>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <p>写博客最难的部分，常常不是写。</p>
+            <p>是打开编辑器、找图片、改分类、提交、等构建，然后在某个时间点突然发现：上一次改过什么，已经记不清了。</p>
+            <p>所以后来做了<strong>云墨博客工作台</strong>：一个为个人 Hexo 博客准备的跨端管理台。Windows 与 Android 共用同一套界面、数据模型和同步引擎。</p>
+
+            <h2 id="local-first">先把写作留在本机</h2>
+            <p>工作台的第一条规则很简单：写作不应该被网络连接打断。</p>
+            <p>文章、草稿、分类、标签和同步记录都保存在本机 IndexedDB 里。断网时仍然可以新建、编辑、预览和整理，等网络回来再同步。它并不试图取代 Git 或 Hexo——写作归工作台，构建和发布仍然交给原来的流水线。</p>
+            <p>这样做还有一个朴素的好处：文章的第一份副本，是握在自己手里的。</p>
+
+            <h2 id="atomic-sync">一次同步，一个提交</h2>
+            <p>管理台只读写博客写作分支里的 Markdown 和图片，不碰生成后的页面。同步时，它把本地的创建、修改、移动、删除合并成一个原子 Git 提交，再读取远端变化。</p>
+            <p>如果两边同时修改了同一篇文章，工作台不会静默覆盖。冲突会留在同步中心，等你选择。这个设计比「自动合并一切」麻烦一些，但它尊重了一个事实：文字是人的东西，不能让工具替你做它承担不起的判断。</p>
+            <p>读取公开仓库时不需要令牌；要提交本地修改，才需要在设置里填写一个只对博客仓库有 Contents 读写权限的令牌。令牌保存在系统安全存储里，不会写进备份。</p>
+
+            <h2 id="what-it-is">它最后长成了什么</h2>
+            <ul>
+              <li><strong>文章管理</strong>：新建、编辑、删除，草稿与发布切换，搜索、筛选、排序，按标题生成拼音 slug。</li>
+              <li><strong>Markdown 编辑器</strong>：编辑、预览、分栏，实时渲染、工具栏、字数和阅读时间。</li>
+              <li><strong>分类与标签</strong>：从文章自动汇总，支持重命名、合并、删除和批量应用。</li>
+              <li><strong>图片上传</strong>：从相册选择或拖入，自动转换为 WebP，上传到写作分支并插入 Markdown。</li>
+              <li><strong>同步中心</strong>：待提交改动、冲突处理、同步记录，一次同步一个提交。</li>
+              <li><strong>双端体验</strong>：Windows 桌面端与 Android 手机端共用响应式界面；桌面有原生菜单和快捷键，Android 有硬件返回键与 Keystore。</li>
+            </ul>
+
+            <h2 id="honest-limits">还没有做完的事</h2>
+            <p>它不是一个「什么都能做」的写作软件。当前的 Windows 安装包还没有商业代码签名，SmartScreen 可能会提示「未知发布者」；Android 安装 APK 时需要在系统设置里允许「安装未知应用」。这些摩擦不体面，但可以核对 SHA-256，或者直接使用免安装版。</p>
+            <p>工作台也不会替你写稿、排版或决定发什么。它只负责减少「写完之后到发布之前」的那一段阻力。</p>
+
+            <blockquote>工具的价值，不是让你多一个打开它的理由，而是让你更快回到写作本身。</blockquote>
+
+            <h2 id="try">从哪里开始</h2>
+            <p>源码和安装包都在 GitHub：<a href="https://github.com/YUNMO-universe/yunmo-blog-studio" target="_blank" rel="noopener noreferrer">YUNMO-universe/yunmo-blog-studio</a>。当前版本、安装说明和界面预览见仓库 README；最新的 Android 修复版可以在 <a href="https://github.com/YUNMO-universe/yunmo-blog-studio/releases" target="_blank" rel="noopener noreferrer">Releases</a> 找到。</p>
+            <p>如果你也在维护一个 Hexo 博客，可能可以先从「只读模式」打开它：不填令牌，读一读公开仓库，看看这台工作台是不是你想象里的样子。</p>
+
+            <div class="article-end">
+              <p>本文整理自项目 README 与当前实现。工具本身也会继续被使用、被修改。</p>
+              <p style="color: var(--faint);">标签：<span class="mono" style="font-size: 9px; letter-spacing: .1em; color: var(--celadon);">#工具 #Hexo #本地优先</span></p>
+              <a class="article-back" href="../notes.html">← 回到手记</a>
+            </div>
+          </div>
+
+          <aside class="article-aside" aria-label="其他手记">
+            <p class="article-aside__label">More notes</p>
+            <nav class="article-aside__links">
+              <a href="music.html">没有后端，也能试着接上酷狗音乐吗？</a>
+              <a href="hello-yunmo.html">你好，云墨</a>
+              <a href="../works.html#blogstudio">作品：云墨博客工作台</a>
+            </nav>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div>
+        <a class="site-footer__brand" href="../index.html">
+          <img src="../assets/img/mark.png" width="42" height="42" alt="">
+          <span class="site-footer__name">云墨</span>
+        </a>
+        <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
+        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h3>Browse</h3>
+          <a href="../index.html">首页</a>
+          <a href="../works.html">作品</a>
+          <a href="../notes.html">手记</a>
+          <a href="../music.html">音乐 · 酷狗</a>
+          <a href="../about.html">关于</a>
+        </div>
+        <div class="footer-group">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">Field Notes</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2025—2026 云墨 / YUNMO</span>
+      <span>Hand-built with HTML, CSS &amp; JavaScript · <a href="#top">回到顶部</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var stored = localStorage.getItem("yunmo-theme-v2");
+        var theme = stored === "dark" || stored === "light" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>关于 — 云墨</title>
+  <meta name="description" content="关于云墨：独立开发者、写作者，关注编程、AI、学习方式与工具设计。">
+  <meta name="author" content="云墨">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="关于 — 云墨">
+  <meta property="og:description" content="写代码，做工具，也喜欢把复杂的事情讲清楚。">
+  <meta property="og:image" content="assets/img/og-site.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header site-header--solid">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="云墨 · 首页">
+        <img class="brand__mark" src="assets/img/mark.png" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">云墨</span>
+          <span class="brand__sub">YUNMO / UNIVERSE</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品</a>
+        <a href="notes.html">手记</a>
+        <a class="nav-music" href="music.html"><span class="nav-music__dot" aria-hidden="true"></span>音乐 · 酷狗</a>
+        <a href="about.html" aria-current="page">关于</a>
+      </nav>
+      <div class="site-header__tools">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </button>
+        <details class="mobile-nav">
+          <summary>菜单</summary>
+          <nav class="mobile-menu" aria-label="移动端导航">
+            <a href="index.html">首页 <small>Index</small></a>
+            <a href="works.html">作品 <small>Work</small></a>
+            <a href="notes.html">手记 <small>Notes</small></a>
+            <a href="music.html">音乐 · 酷狗 <small>Sound</small></a>
+            <a href="about.html" aria-current="page">关于 <small>About</small></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <p class="page-hero__index">About / Profile / Somewhere in the cloud</p>
+        <h1 class="page-hero__title">你好，<br>我是<em>云墨</em>。</h1>
+        <p class="page-hero__lede">写代码，做工具，也喜欢把复杂的事情讲清楚。</p>
+      </div>
+    </header>
+
+    <div class="about-page">
+      <div class="container">
+        <section class="about-lead" aria-label="个人介绍">
+          <div data-reveal>
+            <p class="eyebrow">Yunmo / Independent developer</p>
+            <h2 class="about-lead__title">先把问题弄清楚，<br>再决定做什么。</h2>
+            <div class="about-lead__text">
+              <p>我是一名独立开发者，也是写作者。现在主要在做学习产品和个人写作工具。关注编程、AI 与学习方式，也会记录做项目时的判断、方法和踩过的坑。</p>
+              <p>我做东西的习惯是先把问题弄清楚：它为什么麻烦，哪一步其实可以不必存在，能不能把选择权交还给使用的人。相比「更多功能」，我更喜欢「更少阻力」。</p>
+            </div>
+            <div class="actions">
+              <a class="button button--solid" href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="button button--line" href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+              <a class="button button--line" href="works.html">看作品</a>
+            </div>
+          </div>
+
+          <div class="about-emblem" aria-hidden="true" data-reveal>
+            <img src="assets/img/mark.png" width="140" height="140" alt="">
+            <span>YUNMO / EST. 2025</span>
+          </div>
+        </section>
+
+        <section class="about-blocks" aria-label="关注与近况">
+          <article class="about-block" data-reveal>
+            <p class="about-block__label">01 / 现在在做</p>
+            <h2>学习，与写作。</h2>
+            <p>KnoStack、LearnHarness Mobile 和云墨博客工作台。一个想让学习路径可见、可回看；一个想用更少的动作，把文章写出来并发布出去。</p>
+          </article>
+          <article class="about-block" data-reveal>
+            <p class="about-block__label">02 / 写作</p>
+            <h2>把过程留下来。</h2>
+            <p>Field Notes 记技术实践、学习笔记和项目思考。这个站则更轻一些：放项目、手记、近况，也放最近在听的声音。</p>
+          </article>
+          <article class="about-block" data-reveal>
+            <p class="about-block__label">03 / 这个站</p>
+            <h2>手写，静态，可搬走。</h2>
+            <p>HTML、CSS 与 JavaScript 分开写，没有构建依赖，也没有后端。音乐页是一次酷狗公开 Web 接口的实验；它能搜歌、能播放，也能在失败时好好说明原因。</p>
+          </article>
+        </section>
+
+        <section class="about-links">
+          <div data-reveal>
+            <p class="eyebrow">Elsewhere / 找到我</p>
+            <h2>如果你也在折腾<br>类似的事。</h2>
+            <ul class="social-list">
+              <li>
+                <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span><small>Code &amp; releases ↗</small>
+                </a>
+              </li>
+              <li>
+                <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">
+                  <span>Gitee</span><small>国内镜像与仓库 ↗</small>
+                </a>
+              </li>
+              <li>
+                <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">
+                  <span>Field Notes</span><small>旧博客 / 持续更新 ↗</small>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="about-note" data-reveal aria-label="关于本站的说明">
+            <h3>关于这个站</h3>
+            <p>页面是手写的静态站。设计方向参考了 <a href="https://github.com/Xinghongia/Kirameku" target="_blank" rel="noopener noreferrer">Kirameku</a> 的玻璃质感与夜色，以及 <a href="https://github.com/RRTiamo/spring_blogs" target="_blank" rel="noopener noreferrer">spring_blogs</a> 的生活档案馆气质；代码、排版与文字是重新写的。</p>
+            <p>酷狗音乐接入是独立的个人尝试，与酷狗官方无关。它只使用公开 Web 接口做搜索与匿名试听；版权归原权利人所有，付费或受限曲目请前往酷狗收听。</p>
+            <p style="margin-top: 16px;"><a class="text-link" href="notes/music.html">读这次音乐接入记录 <span aria-hidden="true">→</span></a></p>
+          </aside>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div>
+        <a class="site-footer__brand" href="index.html">
+          <img src="assets/img/mark.png" width="42" height="42" alt="">
+          <span class="site-footer__name">云墨</span>
+        </a>
+        <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
+        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h3>Browse</h3>
+          <a href="index.html">首页</a>
+          <a href="works.html">作品</a>
+          <a href="notes.html">手记</a>
+          <a href="music.html">音乐 · 酷狗</a>
+          <a href="about.html">关于</a>
+        </div>
+        <div class="footer-group">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">Field Notes</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2025—2026 云墨 / YUNMO</span>
+      <span>Hand-built with HTML, CSS &amp; JavaScript · <a href="#top">回到顶部</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var stored = localStorage.getItem("yunmo-theme-v2");
+        var theme = stored === "dark" || stored === "light" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>没有后端，也能试着接上酷狗音乐吗？ — 云墨</title>
+  <meta name="description" content="一次静态个人站的声音实验：用酷狗公开 Web 接口搜索歌曲、解析播放地址，并认真处理失败。">
+  <meta name="author" content="云墨">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="没有后端，也能试着接上酷狗音乐吗？">
+  <meta property="og:description" content="一次静态个人站的声音实验：能搜到、能播放，也要能体面地失败。">
+  <meta property="og:image" content="../assets/img/og-site.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header site-header--solid">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="云墨 · 首页">
+        <img class="brand__mark" src="../assets/img/mark.png" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">云墨</span>
+          <span class="brand__sub">YUNMO / UNIVERSE</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../works.html">作品</a>
+        <a href="../notes.html" aria-current="page">手记</a>
+        <a class="nav-music" href="../music.html"><span class="nav-music__dot" aria-hidden="true"></span>音乐 · 酷狗</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="site-header__tools">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </button>
+        <details class="mobile-nav">
+          <summary>菜单</summary>
+          <nav class="mobile-menu" aria-label="移动端导航">
+            <a href="../index.html">首页 <small>Index</small></a>
+            <a href="../works.html">作品 <small>Work</small></a>
+            <a href="../notes.html" aria-current="page">手记 <small>Notes</small></a>
+            <a href="../music.html">音乐 · 酷狗 <small>Sound</small></a>
+            <a href="../about.html">关于 <small>About</small></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article-page">
+      <div class="container">
+        <header class="article-head">
+          <div class="article-head__meta">
+            <time datetime="2026-12-16">2026.12.16</time>
+            <span>建站记</span>
+            <span>5 min read</span>
+            <a href="../music.html">打开音乐界面</a>
+          </div>
+          <h1 class="article-head__title">没有后端，<br>也能试着接上<br>酷狗音乐吗？</h1>
+          <p class="article-head__dek">一次静态个人站的声音实验：能搜到、能播放，也要能体面地失败。</p>
+        </header>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <p>做这个站时，我给首页留了一块「声音」。很自然地想到：能不能不放一张静态唱片图，而是真的搜歌、排队、播放？</p>
+            <p>答案比预想的复杂一点：可以「试着接入」，但不能假装它是一套稳定、完整、被官方支持的服务。</p>
+
+            <h2 id="constraints">限制先摆在桌面上</h2>
+            <p>这个站是纯静态页面：HTML、CSS、JavaScript，没有自己的服务器，也没有数据库。播放器要直接和浏览器外面的世界打交道。</p>
+            <p>更现实的是托管环境。这个仓库放在 Gitee，但 Gitee Pages 目前对个人用户处于暂停 / 关闭状态，站点本身需要另找静态空间，或者本地打开。无论如何，只要它没有后端，就不能把密钥藏起来，也不应该假装自己拥有稳定授权。</p>
+            <p>所以我最后选了一个很克制的方式：只使用酷狗公开 Web 接口里匿名可访问的部分，不登录、不代理、不下载、不绕过会员或版权限制。</p>
+
+            <h2 id="jsonp">用 JSONP 跨过那道门</h2>
+            <p>浏览器的跨域策略会拦住大多数直接请求。酷狗的搜索接口支持 JSONP——用 <code>&lt;script&gt;</code> 标签请求，让服务端把 JSON 包进一个约定的函数名里。我在页面里写了一个很小的 JSONP 工具，传入地址和回调参数，剩下的交给浏览器。</p>
+            <p>搜索走的是 <code>songsearch.kugou.com/song_search_v2</code>。它返回歌曲名、歌手、专辑、时长、封面、不同音质的 hash，以及 <code>privilege</code>、<code>pay_type</code> 等字段。把结果整理成自己的结构后，展示在右侧的搜索面板里。</p>
+            <p>真正取播放地址时，用的是另一条匿名接口：<code>m.kugou.com/app/i/getSongInfo.php</code>，通过 <code>cmd=playInfo</code> 和 <code>hash</code> 查询。加上 <code>format=jsonp</code>，它会返回包括 <code>url</code> 和 <code>backup_url</code> 在内的信息。拿到的地址再交给浏览器原生的 <code>&lt;audio&gt;</code>。</p>
+            <p>就这样，页面里没有密钥，也没有服务器中转。</p>
+
+            <h2 id="failures">失败是接口的一部分</h2>
+            <p>匿名接口并不保证每首歌都能播放。</p>
+            <p>有些歌曲需要登录、会员，或者受版权限制；有些时候接口会返回空地址；还有一些地址带时效，过一段时间就失效了。这些都不是「异常」，而是这个方案本身的一部分。</p>
+            <p>所以播放器在每次点击时重新解析地址，而不是把地址永久写进歌单。歌单可以保存在浏览器里，但地址不行——下次打开页面，还是重新问一次。</p>
+            <p>搜不到、解析不到、被浏览器拦住自动播放、音频链接过期，这些情况都会在播放器下方给出一句明确的话，并保留「去酷狗听原曲」的入口。它不需要把每个失败都伪装成成功。</p>
+
+            <h2 id="ethics">没有登录，也没有假装拥有</h2>
+            <p>这一版没有用户系统，也没有把歌曲下载做成功能。它只做搜索、排队和匿名试听。</p>
+            <p>遇到需要登录或会员的曲目，正确的做法不是继续找一条「更野」的路，而是把听歌这件事交还给酷狗。版权归原权利人所有，页面里也写清了「独立尝试、与酷狗官方无关」。</p>
+            <p>如果以后真的要做更稳定的在线音乐服务，应当考虑官方开放平台、合规的取链方式，以及自己的服务端代理和缓存。这个静态版本更适合作为一个界面实验和技术记录。</p>
+
+            <h2 id="design">它仍然是一间安静的听歌房</h2>
+            <p>输入框和歌曲列表负责「找歌」，唱片和播放控件负责「听歌」，这两件事被放在同一张深色卡片里。没有加载不完的推荐流，也没有跳来跳去的广告位。</p>
+            <p>我也很喜欢这个站没后端的状态：它迫使设计去面对「没有什么是理所当然的」。播放地址会过期，接口会变，浏览器会阻止自动播放。既然无法保证一切，就把状态说清楚，把失败留出一个出口。</p>
+            <p>视觉上，这个站向 <a href="https://github.com/Xinghongia/Kirameku" target="_blank" rel="noopener noreferrer">Kirameku</a> 的星夜与玻璃质感、<a href="https://github.com/RRTiamo/spring_blogs" target="_blank" rel="noopener noreferrer">spring_blogs</a> 的生活档案馆气质学习。代码、排版和文字是重新写的；音乐部分也只是个人尝试，不代表任何官方合作。</p>
+
+            <blockquote>一个不能播放的音乐界面，也得有礼貌地告诉人为什么。</blockquote>
+
+            <h2 id="next">接下来</h2>
+            <p>现在的版本已经能完成一条完整路径：输入关键词、拿到搜索结果、加入歌单、解析地址、播放、暂停、切歌、调整进度和音量。歌单和播放模式会保存在本地。</p>
+            <p>下一步可能会做三件事：给搜索加上更清晰的质量标记；记录哪些歌曲经常无法匿名播放，减少无效点击；以及把接口失效时的提示做得更具体。至于登录、个人歌单和云端同步，先不把它们塞进这个静态版本。</p>
+            <p>先去听一首试试：<a href="../music.html">打开音乐界面</a>。</p>
+
+            <div class="article-end">
+              <p>免责声明：本页描述的接口均为酷狗音乐公开 Web 接口，使用时需遵守相关条款；页面仅用于个人学习、技术研究与日常试听，不提供下载或绕过付费限制。</p>
+              <p style="color: var(--faint);">标签：<span class="mono" style="font-size: 9px; letter-spacing: .1em; color: var(--celadon);">#酷狗音乐 #静态站 #无后端</span></p>
+              <a class="article-back" href="../notes.html">← 回到手记</a>
+            </div>
+          </div>
+
+          <aside class="article-aside" aria-label="其他手记">
+            <p class="article-aside__label">More notes</p>
+            <nav class="article-aside__links">
+              <a href="blog-studio.html">把博客搬进一座本地优先的工作台</a>
+              <a href="hello-yunmo.html">你好，云墨</a>
+              <a href="../music.html">音乐界面</a>
+            </nav>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div>
+        <a class="site-footer__brand" href="../index.html">
+          <img src="../assets/img/mark.png" width="42" height="42" alt="">
+          <span class="site-footer__name">云墨</span>
+        </a>
+        <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
+        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h3>Browse</h3>
+          <a href="../index.html">首页</a>
+          <a href="../works.html">作品</a>
+          <a href="../notes.html">手记</a>
+          <a href="../music.html">音乐 · 酷狗</a>
+          <a href="../about.html">关于</a>
+        </div>
+        <div class="footer-group">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">Field Notes</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2025—2026 云墨 / YUNMO</span>
+      <span>Hand-built with HTML, CSS &amp; JavaScript · <a href="#top">回到顶部</a></span>
+    </div>
+  </footer>
+</body>
+</html>

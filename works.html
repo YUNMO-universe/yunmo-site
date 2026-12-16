@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var stored = localStorage.getItem("yunmo-theme-v2");
+        var theme = stored === "dark" || stored === "light" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>作品 — 云墨</title>
+  <meta name="description" content="云墨做过的项目：云墨博客工作台、知栈 KnoStack、LearnHarness Mobile、酷狗音乐界面实验与 Field Notes。">
+  <meta name="author" content="云墨">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="作品 — 云墨">
+  <meta property="og:description" content="把做过的事，摆在一张桌子上。">
+  <meta property="og:image" content="assets/img/og-site.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header site-header--solid">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="云墨 · 首页">
+        <img class="brand__mark" src="assets/img/mark.png" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">云墨</span>
+          <span class="brand__sub">YUNMO / UNIVERSE</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="works.html" aria-current="page">作品</a>
+        <a href="notes.html">手记</a>
+        <a class="nav-music" href="music.html"><span class="nav-music__dot" aria-hidden="true"></span>音乐 · 酷狗</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="site-header__tools">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </button>
+        <details class="mobile-nav">
+          <summary>菜单</summary>
+          <nav class="mobile-menu" aria-label="移动端导航">
+            <a href="index.html">首页 <small>Index</small></a>
+            <a href="works.html" aria-current="page">作品 <small>Work</small></a>
+            <a href="notes.html">手记 <small>Notes</small></a>
+            <a href="music.html">音乐 · 酷狗 <small>Sound</small></a>
+            <a href="about.html">关于 <small>About</small></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <p class="page-hero__index">Work / Selected projects / 2025—2026</p>
+        <h1 class="page-hero__title">把做过的事，<br>摆在一张桌子上。</h1>
+        <p class="page-hero__lede">从写作工具到学习应用，再到这个站本身的声音实验。它们大多始于一个具体的不顺手，然后慢慢长成工具。</p>
+      </div>
+    </header>
+
+    <div class="projects">
+      <div class="container">
+        <article class="project" id="blogstudio">
+          <div class="project__visual" data-reveal>
+            <div class="project__screen">
+              <img src="assets/img/project-blogstudio.webp" width="1400" height="1089" alt="云墨博客工作台概览界面" loading="lazy">
+            </div>
+            <div class="project__caption"><span>01 / 云墨博客工作台</span><span>Windows · Android</span></div>
+          </div>
+          <div data-reveal>
+            <div class="project__index">01 — Tool</div>
+            <h2 class="project__title">云墨博客工作台</h2>
+            <p class="project__desc">把写作留在本机，把发布交给一次同步。它为个人 Hexo 博客设计，Windows 桌面端与 Android 移动端共用同一套界面、数据模型和同步引擎。</p>
+            <ul class="project__points">
+              <li>本地优先：文章、草稿、分类与标签保存在本机 IndexedDB，断网也能继续写。</li>
+              <li>一次原子 Git 提交：把创建、修改、移动、删除合并为一次同步，并保留冲突保护。</li>
+              <li>双端同一套体验：Windows 与 Android 共享编辑、预览、图片处理与同步流程。</li>
+            </ul>
+            <div class="project__actions">
+              <a class="button button--solid" href="https://github.com/YUNMO-universe/yunmo-blog-studio" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+              <a class="button button--line" href="https://github.com/YUNMO-universe/yunmo-blog-studio/releases" target="_blank" rel="noopener noreferrer">下载安装</a>
+              <a class="button button--line" href="notes/blog-studio.html">项目手记</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="knostack">
+          <div class="project__visual" data-reveal>
+            <div class="project__screen project__screen--diagram">
+              <svg viewBox="0 0 760 500" role="img" aria-label="KnoStack 学习脉络示意图：探索、规划、学习、练习、复盘构成一条可以回看的路径">
+                <defs>
+                  <radialGradient id="kg-glow" cx="72%" cy="22%" r="68%">
+                    <stop offset="0" stop-color="#2f9d84" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="#0b1511" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="kg-warm" cx="12%" cy="95%" r="50%">
+                    <stop offset="0" stop-color="#b85032" stop-opacity=".25"/>
+                    <stop offset="1" stop-color="#0b1511" stop-opacity="0"/>
+                  </radialGradient>
+                  <pattern id="kg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none" stroke="rgba(239,233,219,.07)"/>
+                  </pattern>
+                </defs>
+                <rect width="760" height="500" fill="#0b1511"/>
+                <rect width="760" height="500" fill="url(#kg-glow)"/>
+                <rect width="760" height="500" fill="url(#kg-warm)"/>
+                <rect width="760" height="500" fill="url(#kg-grid)"/>
+                <text x="48" y="72" fill="rgba(239,233,219,.82)" font-family="Noto Serif SC, Songti SC, serif" font-size="27" font-weight="700">一条能回看的学习脉络</text>
+                <text x="48" y="102" fill="rgba(239,233,219,.38)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">EXPLORE / PLAN / LEARN / PRACTISE / REVIEW</text>
+                <path d="M110 336 C190 274 232 270 294 228 C370 178 410 200 469 142 C526 86 580 130 642 88" fill="none" stroke="rgba(123,214,191,.44)" stroke-width="1.5"/>
+                <path d="M110 336 C188 370 250 326 332 358 C402 386 472 316 566 300" fill="none" stroke="rgba(230,178,109,.38)" stroke-width="1.2" stroke-dasharray="3 7"/>
+                <circle cx="110" cy="336" r="26" fill="#123b31" stroke="#75c9b5" stroke-width="1.5"/>
+                <circle cx="294" cy="228" r="20" fill="#15352b" stroke="#b9e3d6" stroke-width="1.3"/>
+                <circle cx="469" cy="142" r="32" fill="#4f3022" stroke="#e1a66a" stroke-width="1.4"/>
+                <circle cx="566" cy="300" r="16" fill="#1a322a" stroke="#c9d8cf" stroke-width="1.3"/>
+                <circle cx="642" cy="88" r="12" fill="#5b2c21" stroke="#e17b58" stroke-width="1.4"/>
+                <circle cx="192" cy="138" r="5" fill="rgba(239,233,219,.55)"/>
+                <circle cx="390" cy="366" r="4" fill="rgba(239,233,219,.38)"/>
+                <circle cx="678" cy="244" r="5" fill="rgba(123,214,191,.64)"/>
+                <circle cx="52" cy="158" r="3" fill="rgba(239,233,219,.3)"/>
+                <circle cx="206" cy="336" r="7" fill="#0b1511" stroke="#e0a35f" stroke-width="1.2"/>
+                <text x="82" y="388" fill="rgba(239,233,219,.75)" font-family="Noto Serif SC, Songti SC, serif" font-size="16">探索</text>
+                <text x="272" y="188" fill="rgba(239,233,219,.75)" font-family="Noto Serif SC, Songti SC, serif" font-size="16">规划</text>
+                <text x="440" y="198" fill="rgba(239,233,219,.8)" font-family="Noto Serif SC, Songti SC, serif" font-size="18">学习</text>
+                <text x="534" y="348" fill="rgba(239,233,219,.7)" font-family="Noto Serif SC, Songti SC, serif" font-size="16">练习</text>
+                <text x="612" y="132" fill="rgba(239,233,219,.7)" font-family="Noto Serif SC, Songti SC, serif" font-size="16">复盘</text>
+              </svg>
+            </div>
+            <div class="project__caption"><span>02 / 知栈 KnoStack</span><span>概念示意</span></div>
+          </div>
+          <div data-reveal>
+            <div class="project__index">02 — App</div>
+            <h2 class="project__title">知栈 KnoStack</h2>
+            <p class="project__desc">本地优先的 AI 学习工作台。它想解决的不是「再找一个题库」，而是让「探索 — 规划 — 学 — 练 — 复」这条路径，在一台 Android 设备上真正可走、可回看。</p>
+            <ul class="project__points">
+              <li>Learning-first：先了解范围和基础，再生成学习脉络，一次推进一个推理步骤。</li>
+              <li>本地优先：资料、学习脉络和练习记录放在本机；API 调用由自己配置。</li>
+              <li>为手机与平板设计：课堂、知识图谱、资料检索与 Agent 工坊都在同一个应用里。</li>
+            </ul>
+            <div class="project__actions">
+              <a class="button button--solid" href="https://github.com/YUNMO-universe/knostack-android" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+              <a class="button button--line" href="https://github.com/YUNMO-universe/knostack-android/releases" target="_blank" rel="noopener noreferrer">获取 APK</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="learnharness">
+          <div class="project__visual" data-reveal>
+            <div class="project__screen project__screen--phone">
+              <img src="assets/img/project-learnharness.webp" width="780" height="1688" alt="LearnHarness Mobile 知识图谱界面" loading="lazy">
+            </div>
+            <div class="project__caption"><span>03 / LearnHarness Mobile</span><span>Android · WebView</span></div>
+          </div>
+          <div data-reveal>
+            <div class="project__index">03 — App</div>
+            <h2 class="project__title">LearnHarness Mobile</h2>
+            <p class="project__desc">按 LearnHarness 的教学方法与提示词，为手机重写的 Android 客户端。原生 WebView 容器、移动端界面和本地知识图谱，模型请求由手机直接发往你自己配置的 OpenAI 兼容服务商。</p>
+            <ul class="project__points">
+              <li>四阶段课堂：探测、规划、教学、练习；支持范围五问与教学节奏切换。</li>
+              <li>知识图谱与按需绘图：简洁列表与力导向视图并存，函数图和 SVG 图解按需生成。</li>
+              <li>数据自己走：无中间服务器，支持 OpenAI / DeepSeek / Moonshot / 智谱 / 通义 / Ollama 等接口。</li>
+            </ul>
+            <div class="project__actions">
+              <a class="button button--solid" href="https://github.com/YUNMO-universe/learnharness-mobile" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+              <span class="button button--line" aria-label="许可以 AGPL-3.0 发布">AGPL-3.0</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project--music" id="music-experiment">
+          <div class="project__visual" data-reveal>
+            <div class="player-cover mini-vinyl" style="width: 210px; margin: auto;" aria-hidden="true">
+              <div class="player-cover__art" style="background-image:url('assets/img/cover-yese.webp')"></div>
+            </div>
+          </div>
+          <div data-reveal>
+            <div class="project__index">04 — Experiment</div>
+            <h2 class="project__title">酷狗音乐界面实验</h2>
+            <p class="project__desc">这个站没有后端。音乐页用酷狗的公开 Web 接口做搜索和匿名试听：JSONP 取回歌曲信息与直链，再用自己的音频控件播放。免费曲目能直接听，遇到版权或会员限制时，就给出一个体面的去处。</p>
+            <ul class="project__points">
+              <li>搜索歌曲、选择版本、加入队列，支持上一首 / 下一首 / 循环与随机。</li>
+              <li>播放直链可能过期，每次播放时重新解析；无法播放时会提示原因并给出酷狗链接。</li>
+              <li>非官方接口，不保证长期稳定；只用于个人学习与技术研究。</li>
+            </ul>
+            <div class="project__actions">
+              <a class="button button--solid" href="music.html">打开音乐界面</a>
+              <a class="button button--line" href="notes/music.html">读实现记录</a>
+              <a class="button button--line" href="https://www.kugou.com/" target="_blank" rel="noopener noreferrer">酷狗音乐</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="fieldnotes">
+          <div class="project__visual" data-reveal>
+            <div class="project__screen">
+              <img src="assets/img/og-fieldnotes.png" width="1200" height="630" alt="云墨 Field Notes 博客的封面图" loading="lazy">
+            </div>
+            <div class="project__caption"><span>05 / Field Notes</span><span>Hexo · GitHub Pages</span></div>
+          </div>
+          <div data-reveal>
+            <div class="project__index">05 — Writing</div>
+            <h2 class="project__title">云墨 · Field Notes</h2>
+            <p class="project__desc">更早开始写的一块自留地。使用 Hexo 构建，主题为这个博客单独定制，关注技术实践、学习笔记、项目思考与生活随笔。</p>
+            <ul class="project__points">
+              <li>文章、归档、搜索与 RSS；由 GitHub Actions 从写作分支构建到 pages 分支。</li>
+              <li>写作工具「云墨博客工作台」直接管理它的 Markdown 源文件。</li>
+            </ul>
+            <div class="project__actions">
+              <a class="button button--solid" href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">访问博客</a>
+              <a class="button button--line" href="https://github.com/YUNMO-universe/yunmo-universe.github.io" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section class="section section--deep" aria-labelledby="stack-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">Stack / 这个站</p>
+            <h2 class="section__title" id="stack-title">没有构建步骤，<br>也没有后端。</h2>
+          </div>
+          <div class="section__side">
+            <p>HTML、CSS、JavaScript 分开手写，需要时加一点 JSONP 与 HTML5 Audio。页面可以放在任意静态空间里。</p>
+            <a class="text-link" href="notes/music.html">看看酷狗是怎么接的 <span aria-hidden="true">→</span></a>
+          </div>
+        </header>
+        <div class="now-strip" data-reveal>
+          <div class="now-cell">
+            <div class="now-cell__label"><span>页面 / Pages</span><span>01</span></div>
+            <h3 class="now-cell__title">HTML · CSS · JavaScript</h3>
+            <p class="now-cell__body">没有框架，没有构建步骤。打开就能读，改完就能用；资源全部在仓库里。</p>
+          </div>
+          <div class="now-cell">
+            <div class="now-cell__label"><span>声音 / Sound</span><span>02</span></div>
+            <h3 class="now-cell__title">JSONP · HTML5 Audio</h3>
+            <p class="now-cell__body">用一个小工具跨过跨域，用原生音频控件播放；不登录，也不绕过限制。</p>
+          </div>
+          <div class="now-cell">
+            <div class="now-cell__label"><span>托管 / Hosting</span><span>03</span></div>
+            <h3 class="now-cell__title">Anywhere static</h3>
+            <p class="now-cell__body">Gitee 仓库保存源码；GitHub Pages 或任何静态托管都能直接发布。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div>
+        <a class="site-footer__brand" href="index.html">
+          <img src="assets/img/mark.png" width="42" height="42" alt="">
+          <span class="site-footer__name">云墨</span>
+        </a>
+        <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
+        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h3>Browse</h3>
+          <a href="index.html">首页</a>
+          <a href="works.html">作品</a>
+          <a href="notes.html">手记</a>
+          <a href="music.html">音乐 · 酷狗</a>
+          <a href="about.html">关于</a>
+        </div>
+        <div class="footer-group">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">Field Notes</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2025—2026 云墨 / YUNMO</span>
+      <span>Hand-built with HTML, CSS &amp; JavaScript · <a href="#top">回到顶部</a></span>
+    </div>
+  </footer>
+</body>
+</html>

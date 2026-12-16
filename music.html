@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var stored = localStorage.getItem("yunmo-theme-v2");
+        var theme = stored === "dark" || stored === "light" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>音乐 · 酷狗 — 云墨</title>
+  <meta name="description" content="云墨的音乐界面：通过酷狗音乐公开 Web 接口搜索歌曲、排队与试听。">
+  <meta name="author" content="云墨">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="音乐 · 酷狗 — 云墨">
+  <meta property="og:description" content="把耳朵，暂时交给夜色。一次酷狗音乐界面实验。">
+  <meta property="og:image" content="assets/img/og-site.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/music.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header site-header--solid">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="云墨 · 首页">
+        <img class="brand__mark" src="assets/img/mark.png" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">云墨</span>
+          <span class="brand__sub">YUNMO / UNIVERSE</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品</a>
+        <a href="notes.html">手记</a>
+        <a class="nav-music" href="music.html" aria-current="page"><span class="nav-music__dot" aria-hidden="true"></span>音乐 · 酷狗</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="site-header__tools">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </button>
+        <details class="mobile-nav">
+          <summary>菜单</summary>
+          <nav class="mobile-menu" aria-label="移动端导航">
+            <a href="index.html">首页 <small>Index</small></a>
+            <a href="works.html">作品 <small>Work</small></a>
+            <a href="notes.html">手记 <small>Notes</small></a>
+            <a href="music.html" aria-current="page">音乐 · 酷狗 <small>Sound</small></a>
+            <a href="about.html">关于 <small>About</small></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="music-page" aria-labelledby="music-title">
+      <div class="container">
+        <header class="music-head">
+          <div>
+            <p class="eyebrow">Sound / A tryout with Kugou</p>
+            <h1 class="music-head__title" id="music-title">把耳朵，<br>暂时交给<em>夜色</em>。</h1>
+            <p class="music-head__lede">这里可以搜索酷狗音乐、选择版本、把歌排进队列。免费曲目直接匿名试听；遇到限制时，它会告诉你去哪里听。</p>
+          </div>
+          <p class="music-head__badge"><span>●</span> Kugou / public web</p>
+        </header>
+
+        <div class="music-app">
+          <section class="player-card" id="playerCard" aria-label="音乐播放器">
+            <div class="player-card__top">
+              <span>Now playing / Kugou Music</span>
+              <span>匿名试听</span>
+            </div>
+
+            <div class="player-main">
+              <div class="player-cover" id="playerCover" aria-hidden="true">
+                <div class="player-cover__art" id="playerArt" style="background-image:url('assets/img/cover-yese.webp')"></div>
+              </div>
+
+              <div class="player-info">
+                <div class="player-info__label">
+                  <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                  <span>Now spinning / 当前歌曲</span>
+                </div>
+                <h2 class="player-info__title" id="playerTitle">夜色</h2>
+                <p class="player-info__artist" id="playerArtist">赵海洋</p>
+                <p class="player-info__album" id="playerAlbum">夜色 (钢琴与箫)</p>
+
+                <div class="player-timeline">
+                  <time id="currentTime" datetime="PT0S">00:00</time>
+                  <input class="player-progress" id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度">
+                  <time id="duration" datetime="PT0S">00:00</time>
+                </div>
+
+                <div class="player-controls" aria-label="播放控制">
+                  <button class="player-control mode-toggle" id="modeToggle" type="button" aria-label="列表循环" title="列表循环">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.8 21 6.8l-4 4"/><path d="M3 11.3V9.5a2.7 2.7 0 0 1 2.7-2.7H21"/><path d="m7 21.2-4-4 4-4"/><path d="M21 12.7v1.8a2.7 2.7 0 0 1-2.7 2.7H3"/></svg>
+                  </button>
+                  <button class="player-control" id="prevButton" type="button" aria-label="上一首" title="上一首">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.7v12.6L8.3 12 19 5.7Z"/><path d="M5.5 5.5v13"/></svg>
+                  </button>
+                  <button class="player-control player-control--play" id="playButton" type="button" aria-label="播放" title="播放">
+                    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3.2v13H7.5zM13.3 5.5h3.2v13h-3.2z"/></svg>
+                  </button>
+                  <button class="player-control" id="nextButton" type="button" aria-label="下一首" title="下一首">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.7v12.6L15.7 12 5 5.7Z"/><path d="M18.5 5.5v13"/></svg>
+                  </button>
+                  <span class="player-controls__spacer"></span>
+                  <div class="volume-control">
+                    <button class="player-control" id="muteButton" type="button" aria-label="静音" title="静音" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.3L12 5.8v12.4L7.3 14.5H4z"/><path d="M15.5 9.3a4 4 0 0 1 0 5.4"/><path d="M18.3 6.8a7.5 7.5 0 0 1 0 10.4"/></svg>
+                    </button>
+                    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-extra">
+              <p class="player-extra__note">歌曲来自酷狗音乐。匿名试听只覆盖部分免费曲目；如果它没有给出播放地址，<a id="sourceLink" href="https://www.kugou.com/yy/html/search.html#searchType=song&amp;searchKeyWord=%E8%B5%B5%E6%B5%B7%E6%B4%8B%20%E5%A4%9C%E8%89%B2" target="_blank" rel="noopener noreferrer">去酷狗听这首歌 ↗</a>。</p>
+              <span class="eyebrow" aria-hidden="true">Sound / 01</span>
+            </div>
+
+            <p class="player-status" id="playerStatus" role="status" aria-live="polite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z"/><path d="M12 8v4.3l2.8 1.7"/></svg>
+              <span id="playerStatusText">准备好了。点播放，或从右侧歌单选一首。</span>
+            </p>
+          </section>
+
+          <aside class="music-side" aria-label="歌单与搜索">
+            <section class="music-panel">
+              <div class="music-tabs" role="tablist" aria-label="音乐面板">
+                <button class="music-tab" type="button" role="tab" id="queueTab" aria-selected="true" aria-controls="queuePanel" data-tab="queue">歌单</button>
+                <button class="music-tab" type="button" role="tab" id="searchTab" aria-selected="false" aria-controls="searchPanel" data-tab="search">搜索酷狗</button>
+              </div>
+
+              <div class="music-panel__body">
+                <div id="queuePanel" role="tabpanel" aria-labelledby="queueTab" data-panel="queue">
+                  <div class="music-panel__heading">
+                    <h2>夜色歌单</h2>
+                    <span class="mono" style="font-size: 8px; color: var(--faint);" id="queueCount">4 首</span>
+                  </div>
+                  <p class="music-panel__meta">钢琴、箫，和一些适合夜里的安静。点一首开始听；搜索到的新歌会加入这里。</p>
+                  <ul class="music-list" id="queueList" aria-label="播放队列"></ul>
+                </div>
+
+                <div id="searchPanel" role="tabpanel" aria-labelledby="searchTab" data-panel="search" hidden>
+                  <div class="music-panel__heading">
+                    <h2>搜索酷狗</h2>
+                    <span class="mono" style="font-size: 8px; color: var(--faint);">Kugou</span>
+                  </div>
+                  <p class="music-panel__meta">输入歌名、歌手或一句歌词。点击结果会加入队列并开始解析播放地址。</p>
+                  <form class="search-form" id="searchForm" role="search">
+                    <label class="visually-hidden" for="searchInput">搜索酷狗音乐</label>
+                    <input id="searchInput" name="q" type="search" placeholder="搜一首歌，比如「晴天」" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    <button type="submit" aria-label="搜索">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+                    </button>
+                  </form>
+                  <div class="search-chips" aria-label="搜索建议">
+                    <button class="search-chip" type="button" data-query="夜色 钢琴">夜色 钢琴</button>
+                    <button class="search-chip" type="button" data-query="晴天">晴天</button>
+                    <button class="search-chip" type="button" data-query="纯音乐">纯音乐</button>
+                    <button class="search-chip" type="button" data-query="久石让">久石让</button>
+                  </div>
+                  <ul class="music-list" id="searchResults" aria-label="搜索结果" aria-live="polite"></ul>
+                </div>
+              </div>
+            </section>
+
+            <div class="music-disclaimer">
+              <strong>关于酷狗接入</strong>
+              这是一个独立的技术尝试，与酷狗官方无关。搜索与歌曲信息通过酷狗公开 Web 接口获取，播放使用返回的音频直链；版权归原权利人所有。部分歌曲需要登录、会员或受版权限制，无法匿名播放时会提供跳转链接。
+              <a href="notes/music.html">读实现记录 →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div>
+        <a class="site-footer__brand" href="index.html">
+          <img src="assets/img/mark.png" width="42" height="42" alt="">
+          <span class="site-footer__name">云墨</span>
+        </a>
+        <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
+        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h3>Browse</h3>
+          <a href="index.html">首页</a>
+          <a href="works.html">作品</a>
+          <a href="notes.html">手记</a>
+          <a href="music.html">音乐 · 酷狗</a>
+          <a href="about.html">关于</a>
+        </div>
+        <div class="footer-group">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">Field Notes</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2025—2026 云墨 / YUNMO</span>
+      <span>Hand-built with HTML, CSS &amp; JavaScript · <a href="#top">回到顶部</a></span>
+    </div>
+  </footer>
+</body>
+</html>
