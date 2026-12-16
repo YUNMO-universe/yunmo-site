@@ -1,5 +1,22 @@
 # Third-party notices
 
+## Music backend
+
+The music backend in `server/` uses [kugoumusicapi](https://github.com/MakcRe/KuGouMusicApi),
+the Node.js Kugou API core used by [MoeKoe Music](https://github.com/MoeKoeMusic/MoeKoeMusic).
+It is installed from a pinned commit (MIT License); a copy of the license is in
+[`LICENSES/kugoumusicapi.txt`](LICENSES/kugoumusicapi.txt).
+
+MoeKoe Music itself is licensed under GPL-2.0. This repository does not include
+MoeKoe Music client code; it only uses the MIT-licensed core library and follows
+the same device-registration / anonymous `free_part` behaviour for compatibility.
+MoeKoe Music is an independent project and is not affiliated with this site.
+
+The backend depends on `express` (MIT) and the transitive dependencies declared
+in `package-lock.json`. Those packages are installed at deploy time and are not
+vendored into this repository.
+
+
 This repository keeps its third-party footprint small. These notices are kept
 for transparency; they do not turn the site's own code or writing into
 open-source material.

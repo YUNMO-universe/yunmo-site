@@ -16,13 +16,13 @@
       }
     })();
   </script>
-  <title>没有后端，也能试着接上酷狗音乐吗？ — 云墨</title>
-  <meta name="description" content="一次静态个人站的声音实验：用酷狗公开 Web 接口搜索歌曲、解析播放地址，并认真处理失败。">
+  <title>给音乐界面，换一颗 MoeKoe 的核心 — 云墨</title>
+  <meta name="description" content="从浏览器直连到自托管 Node 后端：搜索、设备注册、签名、流代理，以及失败时怎样退回去。">
   <meta name="author" content="云墨">
   <meta name="theme-color" content="#f3eee3">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="没有后端，也能试着接上酷狗音乐吗？">
-  <meta property="og:description" content="一次静态个人站的声音实验：能搜到、能播放，也要能体面地失败。">
+  <meta property="og:title" content="给音乐界面，换一颗 MoeKoe 的核心">
+  <meta property="og:description" content="一次从公开接口到 MoeKoe 核心的后端升级记录。">
   <meta property="og:image" content="../assets/img/og-site.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -75,55 +75,62 @@
           <div class="article-head__meta">
             <time datetime="2026-12-16">2026.12.16</time>
             <span>建站记</span>
-            <span>5 min read</span>
+            <span>6 min read</span>
             <a href="../music.html">打开音乐界面</a>
           </div>
-          <h1 class="article-head__title">没有后端，<br>也能试着接上<br>酷狗音乐吗？</h1>
-          <p class="article-head__dek">一次静态个人站的声音实验：能搜到、能播放，也要能体面地失败。</p>
+          <h1 class="article-head__title">给音乐界面，<br>换一颗 MoeKoe 的核心</h1>
+          <p class="article-head__dek">从浏览器直连到自托管 Node 后端：搜索、设备注册、签名、流代理，以及失败时怎样退回去。</p>
         </header>
 
         <div class="article-layout">
           <div class="article-body">
-            <p>做这个站时，我给首页留了一块「声音」。很自然地想到：能不能不放一张静态唱片图，而是真的搜歌、排队、播放？</p>
-            <p>答案比预想的复杂一点：可以「试着接入」，但不能假装它是一套稳定、完整、被官方支持的服务。</p>
+            <p>上一版音乐页没有后端：用 JSONP 问酷狗的公开接口，把返回的直链交给 <code>&lt;audio&gt;</code>。它很轻，也很容易坏。</p>
+            <p>免费曲目还能听，付费或受限制的曲目常常只剩一句「暂无播放地址」。播放直链有时效，跨域和 HTTP 混合内容又让「直接播放」变成靠运气。于是我做了这一版改动：把搜索与播放的后端核心，换成 MoeKoe Music 使用的那一颗。</p>
 
-            <h2 id="constraints">限制先摆在桌面上</h2>
-            <p>这个站是纯静态页面：HTML、CSS、JavaScript，没有自己的服务器，也没有数据库。播放器要直接和浏览器外面的世界打交道。</p>
-            <p>更现实的是托管环境。这个仓库放在 Gitee，但 Gitee Pages 目前对个人用户处于暂停 / 关闭状态，站点本身需要另找静态空间，或者本地打开。无论如何，只要它没有后端，就不能把密钥藏起来，也不应该假装自己拥有稳定授权。</p>
-            <p>所以我最后选了一个很克制的方式：只使用酷狗公开 Web 接口里匿名可访问的部分，不登录、不代理、不下载、不绕过会员或版权限制。</p>
+            <h2 id="what-core">说的「核心」是哪一颗？</h2>
+            <p><a href="https://github.com/MoeKoeMusic/MoeKoeMusic" target="_blank" rel="noopener noreferrer">MoeKoe Music</a> 是一个开源的酷狗第三方客户端。它的请求签名、设备注册和播放地址解析，来自它依赖的 Node.js 库 <a href="https://github.com/MakcRe/KuGouMusicApi" target="_blank" rel="noopener noreferrer">kugoumusicapi</a>。MoeKoe 在主进程里用这个库启动本地 API，前端再通过 HTTP 调用这些接口。</p>
+            <p>这次我没有把整个 MoeKoe 搬进来，而是复用同一条核心链路——同一个库、同一个平台模式、同一种设备注册方式——再把它放进一个只服务这个个人站的小后端里。</p>
+            <p>需要说清楚：MoeKoe Music 项目本身是 GPL-2.0；这里使用的 KuGouMusicApi 是 MIT 许可。仓库保留了归属说明，但没有复制 MoeKoe 的客户端代码。</p>
 
-            <h2 id="jsonp">用 JSONP 跨过那道门</h2>
-            <p>浏览器的跨域策略会拦住大多数直接请求。酷狗的搜索接口支持 JSONP——用 <code>&lt;script&gt;</code> 标签请求，让服务端把 JSON 包进一个约定的函数名里。我在页面里写了一个很小的 JSONP 工具，传入地址和回调参数，剩下的交给浏览器。</p>
-            <p>搜索走的是 <code>songsearch.kugou.com/song_search_v2</code>。它返回歌曲名、歌手、专辑、时长、封面、不同音质的 hash，以及 <code>privilege</code>、<code>pay_type</code> 等字段。把结果整理成自己的结构后，展示在右侧的搜索面板里。</p>
-            <p>真正取播放地址时，用的是另一条匿名接口：<code>m.kugou.com/app/i/getSongInfo.php</code>，通过 <code>cmd=playInfo</code> 和 <code>hash</code> 查询。加上 <code>format=jsonp</code>，它会返回包括 <code>url</code> 和 <code>backup_url</code> 在内的信息。拿到的地址再交给浏览器原生的 <code>&lt;audio&gt;</code>。</p>
-            <p>就这样，页面里没有密钥，也没有服务器中转。</p>
+            <h2 id="why-backend">为什么仍然需要一个后端</h2>
+            <p>静态页面没有地方保存签名逻辑所需的设备状态，也不能替访客完成设备注册。浏览器直接请求签名接口，会先遇到跨域；即使绕过，也会把核心的调用方式散落在前端。</p>
+            <p>更具体的困难在音频本身：核心返回的 CDN 地址常常是 HTTP。站点在 HTTPS 下，浏览器会把这样的音频当作混合内容拦掉。</p>
+            <p>所以后端做了三件事：保持一个注册好的设备身份，代浏览器向核心取播放地址；把音频流经 HTTPS 转发；没有后端时，让前端继续能退回原来的公开接口。</p>
 
-            <h2 id="failures">失败是接口的一部分</h2>
-            <p>匿名接口并不保证每首歌都能播放。</p>
-            <p>有些歌曲需要登录、会员，或者受版权限制；有些时候接口会返回空地址；还有一些地址带时效，过一段时间就失效了。这些都不是「异常」，而是这个方案本身的一部分。</p>
-            <p>所以播放器在每次点击时重新解析地址，而不是把地址永久写进歌单。歌单可以保存在浏览器里，但地址不行——下次打开页面，还是重新问一次。</p>
-            <p>搜不到、解析不到、被浏览器拦住自动播放、音频链接过期，这些情况都会在播放器下方给出一句明确的话，并保留「去酷狗听原曲」的入口。它不需要把每个失败都伪装成成功。</p>
+            <h2 id="path">一条歌曲的路径</h2>
+            <ol>
+              <li><strong>发现后端</strong>：页面打开时请求 <code>/api/music/health</code>。返回 <code>kugoumusicapi</code> 就进入核心模式，否则显示「兼容模式」。</li>
+              <li><strong>搜索</strong>：<code>/api/music/search</code> 调用核心的 <code>/search</code>，把结果整理成前端熟悉的歌曲结构。</li>
+              <li><strong>解析</strong>：<code>/api/music/resolve</code> 用歌曲 hash 向核心的 <code>/song/url</code> 请求 <code>free_part=1</code>，只取标准音质。</li>
+              <li><strong>播放</strong>：真正的 <code>&lt;audio&gt;</code> 地址是 <code>/api/music/stream</code>。后端向酷狗 CDN 请求音频，保留 Range，再以 HTTPS 流回浏览器。</li>
+              <li><strong>回退</strong>：核心要求安全验证、或者后端暂时不可达时，后端或前端会退到一个只读的公开接口。仍然失败，就给出原因和酷狗链接。</li>
+            </ol>
+            <p>后端的 API 路由是白名单：只暴露 health、search、resolve、stream 这几个读取接口，不开放登录、歌单写入或任意上游路径。每个接口都有输入校验与速率限制。</p>
 
-            <h2 id="ethics">没有登录，也没有假装拥有</h2>
-            <p>这一版没有用户系统，也没有把歌曲下载做成功能。它只做搜索、排队和匿名试听。</p>
-            <p>遇到需要登录或会员的曲目，正确的做法不是继续找一条「更野」的路，而是把听歌这件事交还给酷狗。版权归原权利人所有，页面里也写清了「独立尝试、与酷狗官方无关」。</p>
-            <p>如果以后真的要做更稳定的在线音乐服务，应当考虑官方开放平台、合规的取链方式，以及自己的服务端代理和缓存。这个静态版本更适合作为一个界面实验和技术记录。</p>
+            <h2 id="stable">稳定不是保证</h2>
+            <p>我特意没有说「再接一个 API 就稳定了」。</p>
+            <p>酷狗会对请求做风控，核心偶尔会返回安全验证；付费与受版权限制的曲目，即便拿到了地址，也可能只是 60 秒的试听片段。这些都不是靠前端多写几行 if 可以消除的。</p>
+            <p>能做的，是让这些边界变得可见：能播放就播放，只有试听就标明试听，不能播放就说明原因。按钮仍然在，用户知道发生了什么。</p>
+            <p>另外，设备身份需要在多次启动之间保持稳定。服务会在 <code>.data</code> 下保存一份设备信息，并在启动时通过核心完成注册；音频流不缓存到磁盘，也不暴露真实 CDN 地址。</p>
 
-            <h2 id="design">它仍然是一间安静的听歌房</h2>
-            <p>输入框和歌曲列表负责「找歌」，唱片和播放控件负责「听歌」，这两件事被放在同一张深色卡片里。没有加载不完的推荐流，也没有跳来跳去的广告位。</p>
-            <p>我也很喜欢这个站没后端的状态：它迫使设计去面对「没有什么是理所当然的」。播放地址会过期，接口会变，浏览器会阻止自动播放。既然无法保证一切，就把状态说清楚，把失败留出一个出口。</p>
-            <p>视觉上，这个站向 <a href="https://github.com/Xinghongia/Kirameku" target="_blank" rel="noopener noreferrer">Kirameku</a> 的星夜与玻璃质感、<a href="https://github.com/RRTiamo/spring_blogs" target="_blank" rel="noopener noreferrer">spring_blogs</a> 的生活档案馆气质学习。代码、排版和文字是重新写的；音乐部分也只是个人尝试，不代表任何官方合作。</p>
+            <blockquote>稳定不是「永远不出错」，而是出错的时候，系统还有下一步可走。</blockquote>
 
-            <blockquote>一个不能播放的音乐界面，也得有礼貌地告诉人为什么。</blockquote>
+            <h2 id="run">怎么运行</h2>
+            <p>仓库根目录现在有一个 <code>package.json</code>。后端依赖的是 MoeKoe 同款的 <code>kugoumusicapi</code>，并固定到 MoeKoe 使用的那个提交。</p>
+            <pre><code>npm install
+npm start</code></pre>
+            <p>打开 <code>http://127.0.0.1:8787/</code>，页面与 API 同源；音乐页的徽标会显示「MoeKoe 核心 · 已连接」。如果站点和 API 分开部署，在 <code>assets/js/music-config.js</code> 里写入后端的完整 base URL 即可。</p>
+            <p>Node 托管平台需要的是普通 Web 服务：给进程一个 <code>PORT</code>，并让它能访问外网。环境变量和 Docker 用法在仓库 README 里。</p>
+            <p>至于现在这个 GitHub Pages 预览：页面依然是静态的，所以它会显示「兼容模式」；要让公开页面用上核心模式，需要把后端部署到可访问的 Node 服务。</p>
 
-            <h2 id="next">接下来</h2>
-            <p>现在的版本已经能完成一条完整路径：输入关键词、拿到搜索结果、加入歌单、解析地址、播放、暂停、切歌、调整进度和音量。歌单和播放模式会保存在本地。</p>
-            <p>下一步可能会做三件事：给搜索加上更清晰的质量标记；记录哪些歌曲经常无法匿名播放，减少无效点击；以及把接口失效时的提示做得更具体。至于登录、个人歌单和云端同步，先不把它们塞进这个静态版本。</p>
-            <p>先去听一首试试：<a href="../music.html">打开音乐界面</a>。</p>
+            <h2 id="next">下一步</h2>
+            <p>下一步可以接歌词（核心已经提供歌词查询与解码），也可以加播放质量选择；但这两件事都不如「失败时仍然可用」重要。</p>
+            <p>先让它在有后端时走核心，没后端时能退回；再往里加东西。</p>
+            <p>你可以直接打开音乐页看看现在运行在哪一种模式下：<a href="../music.html">打开音乐界面</a>。</p>
 
             <div class="article-end">
-              <p>免责声明：本页描述的接口均为酷狗音乐公开 Web 接口，使用时需遵守相关条款；页面仅用于个人学习、技术研究与日常试听，不提供下载或绕过付费限制。</p>
-              <p style="color: var(--faint);">标签：<span class="mono" style="font-size: 9px; letter-spacing: .1em; color: var(--celadon);">#酷狗音乐 #静态站 #无后端</span></p>
+              <p>免责声明：本页描述的接口均为酷狗音乐公开 Web 接口与 MoeKoe Music 同款开源核心，使用时需遵守相关条款；页面仅用于个人学习、技术研究与日常试听，不提供下载或绕过付费限制。</p>
+              <p style="color: var(--faint);">标签：<span class="mono" style="font-size: 9px; letter-spacing: .1em; color: var(--celadon);">#酷狗音乐 #MoeKoeMusic #Node #后端</span></p>
               <a class="article-back" href="../notes.html">← 回到手记</a>
             </div>
           </div>
@@ -149,7 +156,7 @@
           <span class="site-footer__name">云墨</span>
         </a>
         <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
-        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+        <p class="site-footer__desc">页面是手写的静态站，音乐有一颗可选的 Node 后端。没有追踪脚本；只有项目、文字，和一些正在听的声音。</p>
       </div>
       <nav class="site-footer__nav" aria-label="页脚导航">
         <div class="footer-group">

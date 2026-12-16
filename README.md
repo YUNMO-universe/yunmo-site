@@ -6,10 +6,11 @@
 
 **在代码与夜色之间，留一方云墨。**
 
-一个手写、零构建的个人网站：项目、手记、近况，以及一个试着接入酷狗音乐的声音界面。
+一个个人网站：项目、手记、近况，以及一颗由 **MoeKoe Music 同款核心**驱动的音乐界面。
 
 [![Live](https://img.shields.io/badge/preview-yunmo--universe.github.io%2Fyunmo--site-1f7667?style=flat-square)](https://yunmo-universe.github.io/yunmo-site/)
-[![HTML](https://img.shields.io/badge/HTML-CSS-JavaScript-f3eee3?style=flat-square)](#)
+[![MoeKoe core](https://img.shields.io/badge/music-core%20%C2%B7%20KuGouMusicApi%20MIT-c25738?style=flat-square)](https://github.com/MakcRe/KuGouMusicApi)
+[![HTML](https://img.shields.io/badge/frontend-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f3eee3?style=flat-square)](#)
 
 </div>
 
@@ -17,50 +18,97 @@
 
 ![酷狗音乐界面](docs/preview-music.webp)
 
+<sub>本地全栈运行时的音乐页；当前 GitHub Pages 线上预览使用静态托管，会显示「兼容模式」。</sub>
+
 ## 这个站
 
 - **首页**：夜色主视觉、项目、手记、音乐与近况。
-- **作品**：云墨博客工作台、知栈 KnoStack、LearnHarness Mobile、酷狗音乐实验、Field Notes。
-- **手记**：3 篇可读的文章，包括酷狗接入与工作台的设计记录。
-- **音乐**：搜索酷狗音乐、选择版本、加入歌单、播放 / 暂停 / 切歌 / 进度 / 音量 / 播放模式；失败时给出原因和跳转。
+- **作品**：云墨博客工作台、知栈 KnoStack、LearnHarness Mobile、MoeKoe 核心音乐界面、Field Notes。
+- **手记**：3 篇可读的文章，包含音乐后端升级的工作记录。
+- **音乐**：搜索酷狗音乐、选择版本、加入歌单、播放 / 暂停 / 切歌 / 进度 / 音量 / 播放模式。
 - **关于**：云墨的介绍、近况、联系方式与本站说明。
 - 明暗主题、响应式布局、滚动显现、星夜 Canvas、唱片与均衡器动效。
-- 没有后端、没有数据库、没有追踪脚本，也**没有构建步骤**。
+- 前端没有构建步骤；后端只有一个 Node 服务，专门服务音乐页。
+- 后端不可用时，音乐页自动回退到酷狗公开 Web 接口，网站其余部分保持纯静态。
 
-## 本地预览
+## 音乐后端：MoeKoe Music 的同款核心
 
-```bash
-git clone https://github.com/YUNMO-universe/yunmo-site.git
-cd yunmo-site
-python3 -m http.server 4173
+[MoeKoe Music](https://github.com/MoeKoeMusic/MoeKoeMusic) 是一款开源的酷狗第三方客户端。它的签名、设备注册与播放地址解析来自它依赖的 Node.js 库 [MakcRe/KuGouMusicApi](https://github.com/MakcRe/KuGouMusicApi)。本项目的音乐后端复用了**同一条核心链路**，并且固定到 MoeKoe Music 当前使用的提交 `43136d7efbdecf46db9f15669237f082a70e2e6d`。
+
+```text
+浏览器音乐页
+  │
+  ├── /api/music/*  ──►  Node 后端  ──►  kugoumusicapi  ──►  酷狗
+  │                          │
+  │                          ├─ 设备身份 / 注册 / 签名
+  │                          ├─ 搜索结果整理
+  │                          ├─ 播放地址解析
+  │                          └─ HTTPS Range 音频流
+  │
+  └─ 后端未连接  ──►  浏览器 JSONP 公开接口（兼容模式）
 ```
 
-打开 <http://127.0.0.1:4173/>。
+后端能力：
 
-也可以直接双击 `index.html`，但音乐部分的 JSONP 与音频行为用本地 HTTP 服务会更接近线上。
+| 端点 | 作用 |
+| --- | --- |
+| `GET /api/music/health` | 检查核心与设备注册状态，前端据此显示「MoeKoe 核心」或「兼容模式」 |
+| `GET /api/music/search?q=...` | 通过核心 `/search` 搜索歌曲，并整理成前端使用的结构 |
+| `GET /api/music/resolve?hash=...` | 通过核心 `/song/url` 解析标准音质播放地址，标记试听片段 |
+| `GET /api/music/stream?hash=...` | 由后端以 HTTPS 流式转发音频，保留 Range，不向浏览器暴露真实 CDN 地址 |
 
-## 酷狗音乐接入
+实现细节：
 
-音乐页是一个面向静态站的独立尝试，不代表与酷狗官方合作。它只使用酷狗公开 Web 接口中匿名可访问的部分：
+- **设备注册**：启动时注册设备，把 `KUGOU_API_*` 与 `dfid` 注入后续核心请求；设备标识保存在 `.data/kugou-device.json`，可在多次启动间复用。
+- **平台模式**：默认 `platform=lite`（酷狗概念版），与 MoeKoe 的匿名 `free_part` 行为保持一致。
+- **白名单**：只暴露 health、search、resolve、stream 四个读取接口，不开放登录、歌单写入、下载或任意上游路径。
+- **流代理**：音频 CDN 常是 HTTP，直接播放会触发 HTTPS 页面的混合内容限制，因此音频由后端转发。
+- **失败回退**：核心要求交互式安全验证时，后端会尝试只读的公开接口；后端本身不可达时，前端继续走已有的 JSONP 路径。
+- **版权边界**：不登录、不下载、不绕过会员或版权限制。受限曲目可能只返回试听片段；拿不到地址时会给出原因和酷狗链接。
+- **稳定性不是承诺**：酷狗风控与非官方接口会变化。后端会在核心触发风控时冷却并切换到只读回退通道，标记试听片段，错误时说明原因；它不会假装永远不会失败。
 
-| 用途 | 接口 | 说明 |
-| --- | --- | --- |
-| 搜索歌曲 | `songsearch.kugou.com/song_search_v2` | JSONP 请求；返回歌曲名、歌手、专辑、封面、时长与各音质 hash |
-| 解析播放地址 | `m.kugou.com/app/i/getSongInfo.php?cmd=playInfo` | JSONP 请求；读取 `url` / `backup_url` |
-| 播放 | HTML5 `<audio>` | 使用接口返回的音频直链，支持播放、暂停、进度与音量 |
-| 跳转 | `kugou.com` 搜索页 | 播放失败或受限时，让用户去酷狗听原曲 |
+> MoeKoe Music 项目本身以 GPL-2.0 发布；本项目使用的是它依赖的 MIT 许可库 `kugoumusicapi`，没有复制 MoeKoe 客户端代码。归属说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-实现要点：
+更完整的工作记录见：[给音乐界面，换一颗 MoeKoe 的核心](notes/music.html)。
 
-- **不登录、不代理、不下载、不绕过限制**。需要会员或版权受限的曲目会解析失败，界面会显示原因，并提供去酷狗收听的链接。
-- **地址有时效**。歌单只保存元数据，不保存播放直链；每次播放时重新解析。
-- **失败是设计的一部分**。搜索失败、解析失败、自动播放被拦、音频链接过期，都有对应的提示。
-- **初始歌单**收录了 4 首适合夜里的纯音乐；搜索到的新歌会加入队列并保存在浏览器本地。
-- 非官方接口可能随时变化，功能只保证「尽力尝试」，不保证长期稳定。
+## 本地运行
 
-更完整的技术记录见站点里的文章：[没有后端，也能试着接上酷狗音乐吗？](notes/music.html)。
+```bash
+npm install
+npm start
+```
 
-> 页面里的搜索与歌曲信息来自酷狗音乐公开 Web 接口，版权归原权利人所有。请不要将本页用于商业分发、批量抓取，或绕过来自平台方的访问限制。
+需要 Node.js 20.19+。打开 <http://127.0.0.1:8787/>。页面与 API 同源，音乐页徽标会显示「MoeKoe 核心 · 已连接」。
+
+- 端口默认 `8787`，可用环境变量 `PORT` 修改。很多云平台会自动注入 `PORT`。
+- 只想预览静态页面（音乐走兼容模式）：
+
+  ```bash
+  python3 -m http.server 4173
+  ```
+
+- 本地前端与后端分开跑时，在 `assets/js/music-config.js` 写入后端地址，或运行时执行 `localStorage.setItem('yunmo-music-api', 'http://127.0.0.1:8787/api')` 后刷新。
+
+可选环境变量见 [.env.example](.env.example)。  
+Docker：`docker compose up -d`。  
+设备信息保存在 `.data/`；在容器部署中建议把这个目录挂载为持久卷。
+
+## 部署
+
+页面与 API 都在这一个 Node 服务里，所以推荐直接部署整个仓库：
+
+- **Node 服务**：构建/启动命令为 `npm install`、`npm start`；提供持久磁盘给 `.data/`。Render、Railway、Fly.io、VPS 或自己的服务器都可以。
+- **Docker**：
+
+  ```bash
+  docker build -t yunmo-site .
+  docker run -d --name yunmo-site -p 8787:8787 -v yunmo-data:/app/.data yunmo-site
+  ```
+
+- **只有静态托管（例如当前 GitHub Pages 预览）**：页面正常，音乐自动进入「兼容模式」。要切到核心模式，把本仓库部署成 Node 服务，再在 `assets/js/music-config.js` 里把 `window.YUNMO_MUSIC_API` 设为后端的 `https://.../api`（后端已支持跨域）。
+- **Gitee**：源码镜像在 [YUNMO-universe/yunmo-site](https://gitee.com/YUNMO-universe/yunmo-site)；访问权限与 Pages 由 Gitee 账号设置决定。当前 Gitee 仓库为私有。
+
+> 当前在线预览地址仍由 GitHub Pages 提供静态页面，因此除非把后端部署到公网，音乐页会显示「兼容模式」。
 
 ## 目录
 
@@ -69,9 +117,9 @@ python3 -m http.server 4173
 ├── index.html              # 首页
 ├── works.html              # 作品
 ├── notes.html              # 手记列表
-├── music.html              # 音乐（酷狗）
+├── music.html              # 音乐界面
 ├── about.html              # 关于
-├── 404.html                # 404
+├── 404.html
 ├── notes/
 │   ├── hello-yunmo.html
 │   ├── blog-studio.html
@@ -79,10 +127,20 @@ python3 -m http.server 4173
 ├── assets/
 │   ├── css/style.css       # 唯一的设计系统样式表
 │   ├── js/site.js          # 主题、导航、滚动显现、星夜 Canvas
-│   ├── js/music.js         # 酷狗搜索、队列、播放器
-│   ├── img/                # 品牌、封面、项目截图与 OG 图
-│   └── fonts/              # 本地 Latin 可变字体与 OFL 许可证
-├── docs/                   # README 预览图
+│   ├── js/music.js         # 音乐 UI、后端检测与兼容回退
+│   ├── js/music-config.js  # 可选：指向独立部署的音乐后端
+│   ├── img/
+│   └── fonts/
+├── server/
+│   └── index.js            # Node 后端：健康检查、搜索、解析、流代理
+├── LICENSES/
+│   └── kugoumusicapi.txt    # MIT 许可证
+├── package.json
+├── package-lock.json
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── docs/
 ├── site.webmanifest
 ├── robots.txt
 └── .nojekyll
@@ -90,38 +148,27 @@ python3 -m http.server 4173
 
 ## 修改指南
 
-- **改文案 / 页面**：直接编辑对应 `.html`。所有页面共用 `assets/css/style.css` 与 `assets/js/site.js`。
+- **改文案 / 页面**：直接编辑对应 `.html`。页面共用 `assets/css/style.css` 与 `assets/js/site.js`。
 - **改手记**：新增一个 `notes/<slug>.html`，再在 `notes.html` 与首页的「手记」区域添加入口。
-- **改初始歌单**：编辑 `assets/js/music.js` 顶部的 `initialTracks`。每首歌需要 `hash`、标题、歌手、专辑、封面与时长；播放地址会在点击时解析。
-- **改主题色**：编辑 `assets/css/style.css` 顶部的 `:root` 与 `:root[data-theme="dark"]` 变量。
-- **换站点图片**：替换 `assets/img/` 下的同名文件即可；`docs/` 里的图片仅用于 README。
-
-## 部署
-
-这个仓库可以直接作为静态站点根目录发布。
-
-- **GitHub Pages（当前在线预览）**：仓库 `master` 分支根目录已启用 Pages，地址为 <https://yunmo-universe.github.io/yunmo-site/>。
-- **Gitee**：源码同步到 [YUNMO-universe/yunmo-site](https://gitee.com/YUNMO-universe/yunmo-site)。如果该链接暂时不可访问，是因为仓库尚未设为公开；站点展示不依赖 Gitee Pages。Gitee Pages 对个人用户的服务当前处于暂停状态；如果后续恢复，可在仓库设置中把 Pages 源设为 `master` 根目录，无需改动任何文件。
-- **其他静态托管**：Cloudflare Pages、Netlify、对象存储静态网站等都可以直接使用本仓库，构建命令留空，输出目录为仓库根目录。
-
-因为所有路径都是相对路径，站点放置在主域名的子路径下也能正常工作。
+- **改初始歌单**：编辑 `assets/js/music.js` 顶部的 `initialTracks`。
+- **改音乐后端端口 / 设备**：看 `.env.example`；或直接设置云平台的环境变量。
+- **改 API 地址**：编辑 `assets/js/music-config.js`。
+- **改主题色**：`assets/css/style.css` 顶部的 `:root` 与 `:root[data-theme="dark"]`。
 
 ## 设计与素材
 
-- 视觉方向参考了 [Kirameku](https://github.com/Xinghongia/Kirameku) 的夜色、玻璃质感与星点，以及 [spring_blogs](https://github.com/RRTiamo/spring_blogs) 的生活档案馆气质；代码、排版和文字是重新写的，没有复制这两个仓库的实现。
-- 站点使用 `Space Grotesk`、`Instrument Sans`、`JetBrains Mono`（均为 SIL Open Font License 1.1），来自云墨原有 Field Notes 站点的本地字体包。
-- 品牌图形、头像与项目截图来自云墨自己的 GitHub 仓库：
-  - [yunmo-blog-studio](https://github.com/YUNMO-universe/yunmo-blog-studio)
-  - [learnharness-mobile](https://github.com/YUNMO-universe/learnharness-mobile)
-  - [yunmo-universe.github.io](https://github.com/YUNMO-universe/yunmo-universe.github.io)
+- 视觉方向参考了 [Kirameku](https://github.com/Xinghongia/Kirameku) 的夜色、玻璃质感与星点，以及 [spring_blogs](https://github.com/RRTiamo/spring_blogs) 的生活档案馆气质；代码、排版和文字是重新写的。
+- 字体：`Space Grotesk`、`Instrument Sans`、`JetBrains Mono`（SIL OFL 1.1）。
+- 品牌图形、头像与项目截图来自云墨自己的 GitHub 仓库。
 - 背景星夜、山形、轨道、唱片与知识图谱示意均由 HTML / CSS / SVG / Canvas 现场生成。
 
 详细第三方说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 许可与声明
 
-- 站点代码与设计：© 2025—2026 云墨，供个人学习与参考；转载或复用请保留来源与声明。
-- 本站文章与图片：除另有说明外，版权归云墨所有。
+- 站点前端、文案与设计：© 2025—2026 云墨，供个人学习与参考；转载或复用请保留来源与声明。
+- 音乐后端核心：`kugoumusicapi`，MIT License，版权归 MakcRe 及贡献者；许可证见 [LICENSES/kugoumusicapi.txt](LICENSES/kugoumusicapi.txt)。
+- MoeKoe Music 是独立的 GPL-2.0 项目；本项目只使用其依赖的核心库，不代表 MoeKoe Music 官方，也不包含其客户端代码。
 - 酷狗音乐接入为非官方实验，不隶属、不代表酷狗音乐。音乐内容与相关商标归其权利人所有。
 - 如果你在公开网络使用本站，请自行确认所用图片、字体、音乐接口与内容的授权范围。
 

@@ -2399,6 +2399,26 @@ p {
   line-height: 1.8;
 }
 
+.article-body pre {
+  margin: 1.8em 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-solid);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.article-body pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
 .article-body code {
   padding: 2px 6px;
   border: 1px solid var(--line);
@@ -2762,6 +2782,14 @@ p {
 
 .music-head__badge span {
   color: var(--celadon);
+}
+
+.music-head__badge.is-fallback {
+  border-style: dashed;
+}
+
+.music-head__badge.is-fallback span {
+  color: var(--gold);
 }
 
 /* Music player ------------------------------------------------------------ */

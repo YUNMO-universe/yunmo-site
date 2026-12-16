@@ -17,7 +17,7 @@
     })();
   </script>
   <title>作品 — 云墨</title>
-  <meta name="description" content="云墨做过的项目：云墨博客工作台、知栈 KnoStack、LearnHarness Mobile、酷狗音乐界面实验与 Field Notes。">
+  <meta name="description" content="云墨做过的项目：云墨博客工作台、知栈 KnoStack、LearnHarness Mobile、MoeKoe 核心音乐界面与 Field Notes。">
   <meta name="author" content="云墨">
   <meta name="theme-color" content="#f3eee3">
   <meta property="og:type" content="website">
@@ -195,12 +195,12 @@
           </div>
           <div data-reveal>
             <div class="project__index">04 — Experiment</div>
-            <h2 class="project__title">酷狗音乐界面实验</h2>
-            <p class="project__desc">这个站没有后端。音乐页用酷狗的公开 Web 接口做搜索和匿名试听：JSONP 取回歌曲信息与直链，再用自己的音频控件播放。免费曲目能直接听，遇到版权或会员限制时，就给出一个体面的去处。</p>
+            <h2 class="project__title">MoeKoe 核心音乐界面</h2>
+            <p class="project__desc">这个站的音乐页现在有了一个 Node 后端，核心是 MoeKoe Music 同款的 KuGouMusicApi：设备注册、签名请求、解析地址，再通过 HTTPS 流式转发给浏览器。没有后端时，前端自动退回公开接口。</p>
             <ul class="project__points">
-              <li>搜索歌曲、选择版本、加入队列，支持上一首 / 下一首 / 循环与随机。</li>
-              <li>播放直链可能过期，每次播放时重新解析；无法播放时会提示原因并给出酷狗链接。</li>
-              <li>非官方接口，不保证长期稳定；只用于个人学习与技术研究。</li>
+              <li>白名单 API：仅保留搜索、解析、健康检查与音频流，校验输入并限制速率。</li>
+              <li>失败可退：核心触发安全验证时尝试只读公开接口回退；没有后端时退回浏览器 JSONP。</li>
+              <li>版权边界：不登录、不下载、不绕过会员限制；受限曲目可能只提供试听片段。</li>
             </ul>
             <div class="project__actions">
               <a class="button button--solid" href="music.html">打开音乐界面</a>
@@ -239,10 +239,10 @@
         <header class="section__head" data-reveal>
           <div>
             <p class="eyebrow">Stack / 这个站</p>
-            <h2 class="section__title" id="stack-title">没有构建步骤，<br>也没有后端。</h2>
+            <h2 class="section__title" id="stack-title">页面没有构建步骤，<br>音乐另有一颗后端心脏。</h2>
           </div>
           <div class="section__side">
-            <p>HTML、CSS、JavaScript 分开手写，需要时加一点 JSONP 与 HTML5 Audio。页面可以放在任意静态空间里。</p>
+            <p>页面用 HTML、CSS、JavaScript 手写；音乐后端用同一套 Node 服务跑起来，静态托管时自动回退到公开接口。</p>
             <a class="text-link" href="notes/music.html">看看酷狗是怎么接的 <span aria-hidden="true">→</span></a>
           </div>
         </header>
@@ -254,13 +254,13 @@
           </div>
           <div class="now-cell">
             <div class="now-cell__label"><span>声音 / Sound</span><span>02</span></div>
-            <h3 class="now-cell__title">JSONP · HTML5 Audio</h3>
-            <p class="now-cell__body">用一个小工具跨过跨域，用原生音频控件播放；不登录，也不绕过限制。</p>
+            <h3 class="now-cell__title">MoeKoe core · Node</h3>
+            <p class="now-cell__body">KuGouMusicApi 负责签名与解析，Node 服务把音频经由 HTTPS 流回浏览器。</p>
           </div>
           <div class="now-cell">
             <div class="now-cell__label"><span>托管 / Hosting</span><span>03</span></div>
-            <h3 class="now-cell__title">Anywhere static</h3>
-            <p class="now-cell__body">Gitee 仓库保存源码；GitHub Pages 或任何静态托管都能直接发布。</p>
+            <h3 class="now-cell__title">Static + Node</h3>
+            <p class="now-cell__body">页面可以放在任意静态空间；后端可以跑在 Node、Docker 或自己的服务器里。</p>
           </div>
         </div>
       </div>
@@ -275,7 +275,7 @@
           <span class="site-footer__name">云墨</span>
         </a>
         <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
-        <p class="site-footer__desc">一个手写的静态个人站。没有追踪脚本，没有多余的后端；只有项目、文字，和一些正在听的声音。</p>
+        <p class="site-footer__desc">页面是手写的静态站，音乐有一颗可选的 Node 后端。没有追踪脚本；只有项目、文字，和一些正在听的声音。</p>
       </div>
       <nav class="site-footer__nav" aria-label="页脚导航">
         <div class="footer-group">

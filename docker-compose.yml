@@ -1,0 +1,15 @@
+services:
+  yunmo-site:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      WEB_HOST: 0.0.0.0
+      platform: lite
+    volumes:
+      - yunmo-device:/app/.data
+    restart: unless-stopped
+
+volumes:
+  yunmo-device:

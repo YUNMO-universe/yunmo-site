@@ -88,6 +88,9 @@
     queueTab: document.getElementById("queueTab"),
     searchPanel: document.getElementById("searchPanel"),
     queuePanel: document.getElementById("queuePanel"),
+    backendBadge: document.getElementById("backendBadge"),
+    backendBadgeText: document.getElementById("backendBadgeText"),
+    playerSourceLabel: document.getElementById("playerSourceLabel"),
   };
 
   if (!elements.audio || !elements.card) return;
@@ -99,6 +102,14 @@
   let searchSequence = 0;
   let hasInteracted = false;
   let pendingGestureNotice = false;
+
+  const backendState = {
+    mode: "detect",
+    base: "",
+    info: null,
+    detected: false,
+  };
+  let backendDetectionPromise = null;
 
   /* ---------------------------------------------------------------- utils */
 
@@ -170,6 +181,7 @@
       cover: track.cover,
       duration: track.duration,
       sourceUrl: track.sourceUrl,
+      vip: Boolean(track.vip),
     };
   }
 
@@ -205,6 +217,7 @@
           cover: safeString(track.cover, ""),
           duration: Number(track.duration) || 0,
           sourceUrl: safeString(track.sourceUrl, kugouSearchUrl(`${track.title} ${track.artist || ""}`)),
+          vip: Boolean(track.vip),
         }));
       if (!storedQueue.length) return null;
       return {
@@ -268,6 +281,161 @@
       script.async = true;
       document.head.appendChild(script);
     });
+  }
+
+  /* ----------------------------------------------- MoeKoe core backend */
+
+  function normalizeApiBase(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    try {
+      const url = new URL(raw, window.location.href);
+      if (!["http:", "https:"].includes(url.protocol)) return "";
+      return url.href.replace(/\/+$/, "");
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function candidateApiBases() {
+    const candidates = [];
+    const configured = typeof window.YUNMO_MUSIC_API === "string" ? window.YUNMO_MUSIC_API : "";
+    if (configured) candidates.push(configured);
+    const stored = safeStorageGet("yunmo-music-api");
+    if (stored) candidates.push(stored);
+    return [...new Set(candidates.map(normalizeApiBase).filter(Boolean))];
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function updateBackendUi() {
+    const badge = elements.backendBadge;
+    const badgeText = elements.backendBadgeText;
+    if (badge) {
+      badge.classList.toggle("is-backend", backendState.mode === "backend");
+      badge.classList.toggle("is-fallback", backendState.mode === "legacy");
+    }
+    if (badgeText) {
+      if (backendState.mode === "backend") {
+        badgeText.textContent = "MoeKoe 核心 · 已连接";
+        badge?.setAttribute("title", `音乐后端：KuGouMusicApi ${backendState.info?.coreVersion || ""}（MoeKoe Music 同款核心）`);
+      } else if (backendState.mode === "legacy") {
+        badgeText.textContent = "兼容模式 · 公开接口";
+        badge?.setAttribute("title", "MoeKoe 音乐后端未连接，当前使用酷狗公开 Web 接口回退。");
+      } else {
+        badgeText.textContent = "检测音乐核心…";
+        badge?.setAttribute("title", "正在检测音乐后端");
+      }
+    }
+    if (elements.playerSourceLabel) {
+      elements.playerSourceLabel.textContent = backendState.mode === "backend"
+        ? "Now playing / MoeKoe Core"
+        : "Now playing / Kugou Music";
+    }
+  }
+
+  async function detectBackend() {
+    backendState.mode = "detect";
+    updateBackendUi();
+
+    for (const base of candidateApiBases()) {
+      try {
+        const response = await fetchWithTimeout(
+          `${base}/music/health`,
+          { headers: { Accept: "application/json" }, cache: "no-store" },
+          3000
+        );
+        if (!response.ok) continue;
+        const info = await response.json();
+        if (info && info.ok && info.core === "kugoumusicapi") {
+          backendState.mode = "backend";
+          backendState.base = base;
+          backendState.info = info;
+          backendState.detected = true;
+          updateBackendUi();
+          return info;
+        }
+      } catch (_) {
+        /* Try the next candidate; the legacy path remains available. */
+      }
+    }
+
+    backendState.mode = "legacy";
+    backendState.base = "";
+    backendState.info = null;
+    backendState.detected = true;
+    updateBackendUi();
+    return null;
+  }
+
+  function ensureBackendDetection() {
+    if (!backendDetectionPromise) backendDetectionPromise = detectBackend();
+    return backendDetectionPromise;
+  }
+
+  async function fetchBackendJson(url, timeoutMs = 12000) {
+    const response = await fetchWithTimeout(
+      url,
+      { headers: { Accept: "application/json" }, cache: "no-store" },
+      timeoutMs
+    );
+    let data = null;
+    try {
+      data = await response.json();
+    } catch (_) {
+      data = null;
+    }
+    if (!response.ok || !data || data.ok === false) {
+      const message = data?.error?.message || data?.message || `HTTP ${response.status}`;
+      throw new Error(message);
+    }
+    return data;
+  }
+
+  function mapBackendTrack(item) {
+    return {
+      id: item.id || item.hash,
+      hash: item.hash,
+      candidates: [item.hash],
+      title: safeString(item.title, "未知歌曲"),
+      artist: safeString(item.artist, "未知歌手"),
+      album: safeString(item.album, "酷狗单曲"),
+      cover: normalizeCover(item.cover),
+      duration: Number(item.duration) || 0,
+      sourceUrl: safeString(item.sourceUrl, kugouSearchUrl(`${item.title || ""} ${item.artist || ""}`)),
+      vip: Boolean(item.vip),
+      source: "moekoe",
+    };
+  }
+
+  async function searchBackend(query) {
+    if (!backendState.base) throw new Error("音乐后端未连接");
+    const data = await fetchBackendJson(
+      `${backendState.base}/music/search?q=${encodeURIComponent(query)}&limit=12`,
+      12000
+    );
+    if (!Array.isArray(data.items)) throw new Error("音乐后端没有返回搜索结果");
+    return data.items.map(mapBackendTrack);
+  }
+
+  async function searchTracks(query) {
+    await ensureBackendDetection();
+    if (backendState.mode === "backend") {
+      try {
+        return await searchBackend(query);
+      } catch (_) {
+        /* The backend may be waking up or briefly unavailable. */
+      }
+    }
+    return searchKugou(query);
   }
 
   function cleanArtist(value, fallback) {
@@ -347,6 +515,21 @@
     }
 
     throw lastError || new Error("没有可用的播放地址");
+  }
+
+  async function fetchBackendStream(track) {
+    if (!backendState.base) throw new Error("音乐后端未连接");
+    const data = await fetchBackendJson(
+      `${backendState.base}/music/resolve?hash=${encodeURIComponent(track.hash)}`,
+      12000
+    );
+    if (!data.stream) throw new Error("音乐后端没有返回播放流");
+    track._preview = Boolean(data.preview);
+    track._resolutionVia = data.resolvedBy || "moekoe";
+    const stream = /^https?:\/\//i.test(data.stream)
+      ? data.stream
+      : `${backendState.base}/${String(data.stream).replace(/^\/+/, "")}`;
+    return stream;
   }
 
   /* --------------------------------------------------------------- player */
@@ -457,16 +640,34 @@
     if (!track) return Promise.reject(new Error("没有歌曲"));
     if (track._src) return Promise.resolve(track._src);
     if (track._resolving) return track._resolving;
-    track._resolving = fetchPlayUrl(track)
-      .then((url) => {
-        track._src = url;
-        track._srcAt = Date.now();
-        return url;
-      })
-      .finally(() => {
-        track._resolving = null;
-      });
+    track._resolving = (async () => {
+      await ensureBackendDetection();
+
+      let url = "";
+      if (backendState.mode === "backend") {
+        try {
+          url = await fetchBackendStream(track);
+        } catch (_) {
+          /* Fall back to the direct public endpoint if the backend fails. */
+        }
+      }
+
+      if (!url) {
+        url = await fetchPlayUrl(track);
+      }
+
+      track._src = url;
+      track._srcAt = Date.now();
+      return url;
+    })().finally(() => {
+      track._resolving = null;
+    });
     return track._resolving;
+  }
+
+  function playingStatus(track) {
+    const suffix = track && track._preview ? "（试听片段）" : "";
+    return `正在播放${suffix} · ${backendState.mode === "backend" ? "MoeKoe 核心" : "酷狗音乐"}`;
   }
 
   async function playCurrent(autoplay) {
@@ -496,7 +697,7 @@
       if (autoplay) {
         try {
           await elements.audio.play();
-          setStatus("正在播放 · 酷狗音乐");
+          setStatus(playingStatus(track));
         } catch (error) {
           if (error && error.name === "NotAllowedError") {
             setStatus("浏览器需要你再点一次播放键才能开始。");
@@ -543,7 +744,7 @@
 
     if (elements.audio.paused) {
       elements.audio.play()
-        .then(() => setStatus("正在播放 · 酷狗音乐"))
+        .then(() => setStatus(playingStatus(track)))
         .catch(() => setStatus("浏览器阻止了播放，请再点一次播放键。"));
     } else {
       elements.audio.pause();
@@ -676,7 +877,7 @@
     if (submit) submit.disabled = true;
 
     try {
-      const tracks = await searchKugou(text);
+      const tracks = await searchTracks(text);
       if (sequence !== searchSequence) return;
       renderSearchResults(tracks);
       if (tracks.length) {
@@ -847,6 +1048,7 @@
   renderQueue();
   updateTrackUi(currentTrack());
   updatePlayButton();
+  ensureBackendDetection();
 
   if (queue.length) {
     // Resolve quietly before the first click so the first play can start inside
@@ -873,7 +1075,8 @@
     get queue() { return queue; },
     get currentIndex() { return currentIndex; },
     get mode() { return mode; },
-    search: searchKugou,
-    version: "1.0.0",
+    search: searchTracks,
+    get backend() { return { ...backendState }; },
+    version: "1.1.0",
   };
 })();
