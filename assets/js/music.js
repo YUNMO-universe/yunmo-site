@@ -1,7 +1,8 @@
 /* 云墨 · 酷狗音乐界面
-   Uses Kugou's public web endpoints through JSONP for metadata and resolves a
-   playable CDN URL on demand. This is an independent, non-commercial tryout;
-   not an official Kugou integration. */
+   Prefers the self-hosted MoeKoe-compatible gateway (/api/music/*) built on
+   KuGouMusicApi. If that gateway is not configured/reachable, it automatically
+   falls back to Kugou's public JSONP endpoints. Independent, non-commercial
+   use; not an official Kugou integration. */
 
 (function () {
   "use strict";

@@ -1,6 +1,6 @@
 {
   "name": "yunmo-site",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "云墨的个人站：静态前端 + 基于 KuGouMusicApi（MoeKoe Music 核心）的音乐后端。",

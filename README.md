@@ -134,7 +134,7 @@ Docker：`docker compose up -d`。
 ├── server/
 │   └── index.js            # Node 后端：健康检查、搜索、解析、流代理
 ├── LICENSES/
-│   └── kugoumusicapi.txt    # MIT 许可证
+│   └── kugoumusicapi.txt   # MIT 许可证
 ├── package.json
 ├── package-lock.json
 ├── Dockerfile

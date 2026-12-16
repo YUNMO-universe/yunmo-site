@@ -49,8 +49,11 @@ function installCoreLogFilter() {
     if ("edt" in value || "ssaCode" in value || "ssa_code" in value) return true;
     return Object.values(value).some((child) => hasLargeRiskPayload(child, depth + 1));
   };
+  const hasLargeDebugString = (value) =>
+    typeof value === "string" && value.length > 1400 && /(?:mid=|webgl=|data=)/.test(value);
+
   console.log = (...args) => {
-    if (args.some((arg) => hasLargeRiskPayload(arg))) {
+    if (args.some((arg) => hasLargeRiskPayload(arg) || hasLargeDebugString(arg))) {
       originalLog("[music-core] upstream requested extra verification (payload omitted)");
       return;
     }
