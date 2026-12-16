@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      try {
+        var stored = localStorage.getItem("yunmo-theme-v2");
+        var theme = stored === "dark" || stored === "light" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <title>生活 — 云墨</title>
+  <meta name="description" content="云墨的生活片段：说说、影像与一条慢慢向前的时间河流。">
+  <meta name="author" content="云墨">
+  <meta name="theme-color" content="#f3eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="生活 — 云墨">
+  <meta property="og:description" content="把日子，过成一些片段。">
+  <meta property="og:image" content="assets/img/gallery-night.webp">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/life.js"></script>
+  <noscript><style>.life-tabs-wrap{display:none}</style></noscript>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header site-header--solid">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="云墨 · 首页">
+        <img class="brand__mark" src="assets/img/mark.png" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">云墨</span>
+          <span class="brand__sub">YUNMO / UNIVERSE</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品</a>
+        <a href="notes.html">手记</a>
+        <a href="life.html" aria-current="page">生活</a>
+        <a class="nav-music" href="music.html"><span class="nav-music__dot" aria-hidden="true"></span>音乐 · 酷狗</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="site-header__tools">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+        </button>
+        <details class="mobile-nav">
+          <summary>菜单</summary>
+          <nav class="mobile-menu" aria-label="移动端导航">
+            <a href="index.html">首页 <small>Index</small></a>
+            <a href="works.html">作品 <small>Work</small></a>
+            <a href="notes.html">手记 <small>Notes</small></a>
+            <a href="life.html" aria-current="page">生活 <small>Life</small></a>
+            <a href="music.html">音乐 · 酷狗 <small>Sound</small></a>
+            <a href="about.html">关于 <small>About</small></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero page-hero--life">
+      <div class="container">
+        <p class="page-hero__index">Life / Moments · Frames · River / 2025—2026</p>
+        <h1 class="page-hero__title">把日子，<br>过成一些<em>片段</em>。</h1>
+        <p class="page-hero__lede">一些说说、几帧影像，和一条慢慢向前的时间河流。这里没有完整的日记，只有愿意被留下来的部分。</p>
+      </div>
+    </header>
+
+    <section class="life" aria-label="生活片段">
+      <div class="container">
+        <div class="life-tabs-wrap">
+          <div class="life-tabs" role="tablist" aria-label="生活页面分区" data-life-tabs>
+            <button class="life-tab is-active" id="tab-moments" type="button" role="tab" aria-selected="true" aria-controls="moments" tabindex="0" data-life-tab="moments">
+              <span class="life-tab__no">01</span>
+              <span>说说 <small>Moments</small></span>
+            </button>
+            <button class="life-tab" id="tab-gallery" type="button" role="tab" aria-selected="false" aria-controls="gallery" tabindex="-1" data-life-tab="gallery">
+              <span class="life-tab__no">02</span>
+              <span>影像 <small>Frames</small></span>
+            </button>
+            <button class="life-tab" id="tab-timeline" type="button" role="tab" aria-selected="false" aria-controls="timeline" tabindex="-1" data-life-tab="timeline">
+              <span class="life-tab__no">03</span>
+              <span>时光 <small>River</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="life-panels" data-life-panels>
+          <section class="life-panel is-active" id="moments" role="tabpanel" aria-labelledby="tab-moments" data-life-panel="moments">
+            <header class="life-panel__head">
+              <div>
+                <p class="eyebrow">Moments / 说说</p>
+                <h2 class="life-panel__title">一些念头，<br>贴在墙上。</h2>
+              </div>
+              <div class="life-panel__side">
+                <p>比手记更短，比日程更轻。像路过时顺手写在便利贴上，过一阵回头看看，它们还在。</p>
+                <span class="life-panel__count">07 notes · 2026.12</span>
+              </div>
+            </header>
+
+            <div class="moments-wall">
+          <article class="moment-note moment-note--mint" style="--tilt: -1.3deg; --i: 0;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12-16">2026.12.16</time>
+              <span>建站</span>
+            </header>
+            <p>把音乐后端换成了 MoeKoe Music 同款的 KuGouMusicApi。能听、能退，才算接好。</p>
+          </article>
+          <article class="moment-note moment-note--amber" style="--tilt: 1.4deg; --i: 1;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12-15">2026.12.15</time>
+              <span>写作</span>
+            </header>
+            <p>写完《你好，云墨》。世界很大，先从写下一篇文章开始。<a href="notes/hello-yunmo.html">读这一篇 →</a></p>
+          </article>
+          <article class="moment-note moment-note--rose" style="--tilt: -0.8deg; --i: 2;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12-16">2026.12.16</time>
+              <span>工具</span>
+            </header>
+            <p>云墨博客工作台 1.0.1：Android 的访问令牌问题修好了。<a href="notes/blog-studio.html">看它怎么工作 →</a></p>
+          </article>
+          <article class="moment-note moment-note--sky" style="--tilt: 1.1deg; --i: 3;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12-16">2026.12.16</time>
+              <span>新页</span>
+            </header>
+            <p>网站多了一间「生活」：一些说说、几帧影像、一条往前的河。</p>
+          </article>
+          <article class="moment-note moment-note--paper" style="--tilt: -1.6deg; --i: 4;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12">2026.12</time>
+              <span>学习</span>
+            </header>
+            <p><span class="moment-note__quote">学习不是收集资料，<br>是看清它们如何相连。</span></p>
+          </article>
+          <article class="moment-note moment-note--cream" style="--tilt: 0.9deg; --i: 5;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12-16">2026.12.16</time>
+              <span>声音</span>
+            </header>
+            <p>夜色歌单：四首歌，循环得很安静。</p>
+            <button class="moment-note__shot" type="button" data-lightbox-image data-src="assets/img/gallery-sound.webp" data-title="夜色歌单" data-note="图像实验 · 声音的形状。" aria-label="打开图片：夜色歌单">
+              <img src="assets/img/gallery-sound.webp" alt="夜色歌单海报：唱片、播放键与波形" width="1600" height="1200" loading="lazy">
+            </button>
+          </article>
+          <article class="moment-note moment-note--lilac" style="--tilt: -1.1deg; --i: 6;">
+            <span class="moment-note__tape" aria-hidden="true"></span>
+            <header class="moment-note__meta">
+              <time datetime="2026-12-16">2026.12.16</time>
+              <span>云墨</span>
+            </header>
+            <p>在代码与夜色之间，留一方云墨。</p>
+          </article>
+            </div>
+
+            <p class="life-panel__foot">想说什么，欢迎在 <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a> 找到我。这里更像一小块自己的留言板。</p>
+          </section>
+
+          <section class="life-panel" id="gallery" role="tabpanel" aria-labelledby="tab-gallery" data-life-panel="gallery">
+            <header class="life-panel__head">
+              <div>
+                <p class="eyebrow">Frames / 影像</p>
+                <h2 class="life-panel__title">一些帧，<br>替记忆留个底。</h2>
+              </div>
+              <div class="life-panel__side">
+                <p>四组相册，十二帧影像。多数是项目截图和给这个站做的图像实验；点开可以放大，也可以一张张看过去。</p>
+                <span class="life-panel__count" data-gallery-count>12 frames</span>
+              </div>
+            </header>
+
+            <div class="albums" aria-label="相册">
+          <button class="album-card" type="button" data-album="night" data-album-title="夜色与声音" aria-label="打开相册：夜色与声音" style="--accent: #59b7a3; --i: 0;">
+            <span class="album-card__stack" aria-hidden="true"><img src="assets/img/gallery-night.webp" alt="" width="1600" height="1200" loading="lazy"><img src="assets/img/gallery-sound.webp" alt="" width="1600" height="1200" loading="lazy"><img src="assets/img/cover-yese.webp" alt="" width="400" height="400" loading="lazy"></span>
+            <span class="album-card__shade" aria-hidden="true"></span>
+            <span class="album-card__meta">
+              <span class="album-card__no">01</span>
+              <span class="album-card__name"><strong>夜色与声音</strong><small>Night · Sound · 3 frames</small></span>
+            </span>
+            <span class="album-card__open" aria-hidden="true">↗</span>
+          </button>
+          <button class="album-card" type="button" data-album="ink" data-album-title="墨与纸" aria-label="打开相册：墨与纸" style="--accent: #c38b45; --i: 1;">
+            <span class="album-card__stack" aria-hidden="true"><img src="assets/img/gallery-ink.webp" alt="" width="1600" height="1200" loading="lazy"><img src="assets/img/og-fieldnotes.png" alt="" width="1200" height="630" loading="lazy"><img src="assets/img/og-site.jpg" alt="" width="1200" height="630" loading="lazy"></span>
+            <span class="album-card__shade" aria-hidden="true"></span>
+            <span class="album-card__meta">
+              <span class="album-card__no">02</span>
+              <span class="album-card__name"><strong>墨与纸</strong><small>Ink · Paper · 3 frames</small></span>
+            </span>
+            <span class="album-card__open" aria-hidden="true">↗</span>
+          </button>
+          <button class="album-card" type="button" data-album="tools" data-album-title="工具" aria-label="打开相册：工具" style="--accent: #c25738; --i: 2;">
+            <span class="album-card__stack" aria-hidden="true"><img src="assets/img/project-blogstudio.webp" alt="" width="1400" height="1089" loading="lazy"><img src="assets/img/gallery-studio-dark.webp" alt="" width="1440" height="1120" loading="lazy"><img src="assets/img/gallery-knostack.webp" alt="" width="1600" height="1200" loading="lazy"></span>
+            <span class="album-card__shade" aria-hidden="true"></span>
+            <span class="album-card__meta">
+              <span class="album-card__no">03</span>
+              <span class="album-card__name"><strong>工具</strong><small>Tools · Making · 3 frames</small></span>
+            </span>
+            <span class="album-card__open" aria-hidden="true">↗</span>
+          </button>
+          <button class="album-card" type="button" data-album="study" data-album-title="学习" aria-label="打开相册：学习" style="--accent: #7e9fda; --i: 3;">
+            <span class="album-card__stack" aria-hidden="true"><img src="assets/img/project-learnharness.webp" alt="" width="780" height="1688" loading="lazy"><img src="assets/img/project-learnharness-home.webp" alt="" width="780" height="1688" loading="lazy"><img src="assets/img/gallery-learnharness-plan.webp" alt="" width="780" height="1688" loading="lazy"></span>
+            <span class="album-card__shade" aria-hidden="true"></span>
+            <span class="album-card__meta">
+              <span class="album-card__no">04</span>
+              <span class="album-card__name"><strong>学习</strong><small>Study · Atlas · 3 frames</small></span>
+            </span>
+            <span class="album-card__open" aria-hidden="true">↗</span>
+          </button>
+            </div>
+
+            <div class="gallery-tools">
+              <div class="gallery-filters" role="group" aria-label="按相册筛选影像">
+                <button class="gallery-filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+                <button class="gallery-filter" type="button" data-filter="night" aria-pressed="false">夜色与声音</button>
+                <button class="gallery-filter" type="button" data-filter="ink" aria-pressed="false">墨与纸</button>
+                <button class="gallery-filter" type="button" data-filter="tools" aria-pressed="false">工具</button>
+                <button class="gallery-filter" type="button" data-filter="study" aria-pressed="false">学习</button>
+              </div>
+              <p class="gallery-hint">点击任意一帧，进入灯箱</p>
+            </div>
+
+            <div class="gallery-grid" data-gallery-grid>
+            <a class="gallery-item" href="assets/img/gallery-night.webp" data-gallery-item data-category="night" data-category-label="夜色与声音" data-title="夜" data-note="图像实验 · 月亮和山影。" data-ratio="4 / 3" style="--ratio: 4 / 3; --i: 0;" aria-label="放大影像：夜">
+              <img src="assets/img/gallery-night.webp" alt="夜色海报：月亮与层叠的山影" width="1600" height="1200" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">夜色与声音</span>
+                <strong>夜</strong>
+                <small>2026 / 图像实验</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/gallery-sound.webp" data-gallery-item data-category="night" data-category-label="夜色与声音" data-title="夜色歌单" data-note="图像实验 · 声音的形状。" data-ratio="4 / 3" style="--ratio: 4 / 3; --i: 1;" aria-label="放大影像：夜色歌单">
+              <img src="assets/img/gallery-sound.webp" alt="夜色歌单海报：唱片、播放键与波形" width="1600" height="1200" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">夜色与声音</span>
+                <strong>夜色歌单</strong>
+                <small>2026 / 图像实验</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/cover-yese.webp" data-gallery-item data-category="night" data-category-label="夜色与声音" data-title="夜色" data-note="专辑封面 · 赵海洋《夜色》。" data-ratio="1 / 1" style="--ratio: 1 / 1; --i: 2;" aria-label="放大影像：夜色">
+              <img src="assets/img/cover-yese.webp" alt="赵海洋《夜色》专辑封面" width="400" height="400" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">夜色与声音</span>
+                <strong>夜色</strong>
+                <small>2026 / 专辑封面</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/gallery-ink.webp" data-gallery-item data-category="ink" data-category-label="墨与纸" data-title="墨" data-note="图像实验 · 留白里的呼吸。" data-ratio="4 / 3" style="--ratio: 4 / 3; --i: 3;" aria-label="放大影像：墨">
+              <img src="assets/img/gallery-ink.webp" alt="墨字海报：墨色云朵与留白" width="1600" height="1200" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">墨与纸</span>
+                <strong>墨</strong>
+                <small>2026 / 图像实验</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/og-fieldnotes.png" data-gallery-item data-category="ink" data-category-label="墨与纸" data-title="Field Notes" data-note="站点封面 · 来自博客的旧纸与墨。" data-ratio="16 / 9" style="--ratio: 16 / 9; --i: 4;" aria-label="放大影像：Field Notes">
+              <img src="assets/img/og-fieldnotes.png" alt="Field Notes 站点封面" width="1200" height="630" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">墨与纸</span>
+                <strong>Field Notes</strong>
+                <small>2025 / 站点封面</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/og-site.jpg" data-gallery-item data-category="ink" data-category-label="墨与纸" data-title="云墨" data-note="站点封面 · 代码、文字与夜色。" data-ratio="16 / 9" style="--ratio: 16 / 9; --i: 5;" aria-label="放大影像：云墨">
+              <img src="assets/img/og-site.jpg" alt="云墨个人站封面" width="1200" height="630" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">墨与纸</span>
+                <strong>云墨</strong>
+                <small>2026 / 站点封面</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/project-blogstudio.webp" data-gallery-item data-category="tools" data-category-label="工具" data-title="博客工作台" data-note="项目截图 · 本地优先的写作空间。" data-ratio="4 / 3" style="--ratio: 4 / 3; --i: 6;" aria-label="放大影像：博客工作台">
+              <img src="assets/img/project-blogstudio.webp" alt="云墨博客工作台的浅色界面" width="1400" height="1089" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">工具</span>
+                <strong>博客工作台</strong>
+                <small>2026 / 项目截图</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/gallery-studio-dark.webp" data-gallery-item data-category="tools" data-category-label="工具" data-title="工作台 · 深夜" data-note="项目截图 · 把前台交给内容。" data-ratio="4 / 3" style="--ratio: 4 / 3; --i: 7;" aria-label="放大影像：工作台 · 深夜">
+              <img src="assets/img/gallery-studio-dark.webp" alt="云墨博客工作台的深色界面" width="1440" height="1120" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">工具</span>
+                <strong>工作台 · 深夜</strong>
+                <small>2026 / 项目截图</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/gallery-knostack.webp" data-gallery-item data-category="tools" data-category-label="工具" data-title="知栈 KnoStack" data-note="图像实验 · 知识也有自己的地图。" data-ratio="4 / 3" style="--ratio: 4 / 3; --i: 8;" aria-label="放大影像：知栈 KnoStack">
+              <img src="assets/img/gallery-knostack.webp" alt="知栈 KnoStack 的知识图谱海报" width="1600" height="1200" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">工具</span>
+                <strong>知栈 KnoStack</strong>
+                <small>2026 / 图像实验</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/project-learnharness.webp" data-gallery-item data-category="study" data-category-label="学习" data-title="LearnHarness" data-note="移动端截图 · 知识图谱。" data-ratio="3 / 4" style="--ratio: 3 / 4; --i: 9;" aria-label="放大影像：LearnHarness">
+              <img src="assets/img/project-learnharness.webp" alt="LearnHarness Mobile 的知识图谱界面" width="780" height="1688" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">学习</span>
+                <strong>LearnHarness</strong>
+                <small>2026 / 移动端截图</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/project-learnharness-home.webp" data-gallery-item data-category="study" data-category-label="学习" data-title="LearnHarness Home" data-note="移动端截图 · 从今天开始。" data-ratio="3 / 4" style="--ratio: 3 / 4; --i: 10;" aria-label="放大影像：LearnHarness Home">
+              <img src="assets/img/project-learnharness-home.webp" alt="LearnHarness Mobile 的首页" width="780" height="1688" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">学习</span>
+                <strong>LearnHarness Home</strong>
+                <small>2026 / 移动端截图</small>
+              </span>
+            </a>
+            <a class="gallery-item" href="assets/img/gallery-learnharness-plan.webp" data-gallery-item data-category="study" data-category-label="学习" data-title="学习规划" data-note="移动端截图 · 把下一步想清楚。" data-ratio="3 / 4" style="--ratio: 3 / 4; --i: 11;" aria-label="放大影像：学习规划">
+              <img src="assets/img/gallery-learnharness-plan.webp" alt="LearnHarness Mobile 的学习规划界面" width="780" height="1688" loading="lazy">
+              <span class="gallery-item__veil" aria-hidden="true"></span>
+              <span class="gallery-item__meta">
+                <span class="gallery-item__tag">学习</span>
+                <strong>学习规划</strong>
+                <small>2026 / 移动端截图</small>
+              </span>
+            </a>
+            </div>
+          </section>
+
+          <section class="life-panel" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" data-life-panel="timeline">
+            <div class="timeline-stage river-stage" data-river-stage>
+              <header class="timeline-stage__head">
+                <div>
+                  <p class="eyebrow eyebrow--light">Time River / 时光</p>
+                  <h2 class="life-panel__title timeline-stage__title">时间不是线，<br>是一条会拐弯的河。</h2>
+                </div>
+                <div class="life-panel__side timeline-stage__side">
+                  <p>把几个值得记住的转弯放在这里。按住拖动，或者用两侧按钮继续向前。</p>
+                  <p class="river-count">06 moments · 2025—now</p>
+                </div>
+              </header>
+
+              <div class="river-tools">
+                <div class="river-controls">
+                  <button class="river-control" type="button" data-river-prev aria-label="向左浏览时间线">←</button>
+                  <button class="river-control" type="button" data-river-next aria-label="向右浏览时间线">→</button>
+                </div>
+                <span class="river-hint">按住拖动 · 也可用方向键</span>
+              </div>
+
+              <div class="river" data-river tabindex="0" aria-label="时间线，可横向拖动">
+                <div class="river__canvas">
+                  <svg class="river__path" viewBox="0 0 2500 680" width="2500" height="680" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="riverGradient" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0" stop-color="#5fc4ad"/>
+                        <stop offset="0.55" stop-color="#c1a15e"/>
+                        <stop offset="1" stop-color="#d9805d"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="river__band" d="M 0 310.4 L 16 310.0 L 32 310.1 L 48 310.7 L 64 311.8 L 80 313.3 L 96 315.2 L 112 317.5 L 128 320.2 L 144 323.1 L 160 326.4 L 176 329.8 L 192 333.5 L 208 337.2 L 224 340.9 L 240 344.7 L 256 348.4 L 272 351.9 L 288 355.3 L 304 358.4 L 320 361.2 L 336 363.7 L 352 365.8 L 368 367.5 L 384 368.8 L 400 369.6 L 416 370.0 L 432 369.9 L 448 369.3 L 464 368.2 L 480 366.7 L 496 364.8 L 512 362.5 L 528 359.8 L 544 356.9 L 560 353.6 L 576 350.2 L 592 346.5 L 608 342.8 L 624 339.1 L 640 335.3 L 656 331.6 L 672 328.1 L 688 324.7 L 704 321.6 L 720 318.8 L 736 316.3 L 752 314.2 L 768 312.5 L 784 311.2 L 800 310.4 L 816 310.0 L 832 310.1 L 848 310.7 L 864 311.8 L 880 313.3 L 896 315.2 L 912 317.5 L 928 320.2 L 944 323.1 L 960 326.4 L 976 329.8 L 992 333.5 L 1008 337.2 L 1024 340.9 L 1040 344.7 L 1056 348.4 L 1072 351.9 L 1088 355.3 L 1104 358.4 L 1120 361.2 L 1136 363.7 L 1152 365.8 L 1168 367.5 L 1184 368.8 L 1200 369.6 L 1216 370.0 L 1232 369.9 L 1248 369.3 L 1264 368.2 L 1280 366.7 L 1296 364.8 L 1312 362.5 L 1328 359.8 L 1344 356.9 L 1360 353.6 L 1376 350.2 L 1392 346.5 L 1408 342.8 L 1424 339.1 L 1440 335.3 L 1456 331.6 L 1472 328.1 L 1488 324.7 L 1504 321.6 L 1520 318.8 L 1536 316.3 L 1552 314.2 L 1568 312.5 L 1584 311.2 L 1600 310.4 L 1616 310.0 L 1632 310.1 L 1648 310.7 L 1664 311.8 L 1680 313.3 L 1696 315.2 L 1712 317.5 L 1728 320.2 L 1744 323.1 L 1760 326.4 L 1776 329.8 L 1792 333.5 L 1808 337.2 L 1824 340.9 L 1840 344.7 L 1856 348.4 L 1872 351.9 L 1888 355.3 L 1904 358.4 L 1920 361.2 L 1936 363.7 L 1952 365.8 L 1968 367.5 L 1984 368.8 L 2000 369.6 L 2016 370.0 L 2032 369.9 L 2048 369.3 L 2064 368.2 L 2080 366.7 L 2096 364.8 L 2112 362.5 L 2128 359.8 L 2144 356.9 L 2160 353.6 L 2176 350.2 L 2192 346.5 L 2208 342.8 L 2224 339.1 L 2240 335.3 L 2256 331.6 L 2272 328.1 L 2288 324.7 L 2304 321.6 L 2320 318.8 L 2336 316.3 L 2352 314.2 L 2368 312.5 L 2384 311.2 L 2400 310.4 L 2416 310.0 L 2432 310.1 L 2448 310.7 L 2464 311.8 L 2480 313.3 L 2496 315.2"/>
+                    <path class="river__line" d="M 0 310.4 L 16 310.0 L 32 310.1 L 48 310.7 L 64 311.8 L 80 313.3 L 96 315.2 L 112 317.5 L 128 320.2 L 144 323.1 L 160 326.4 L 176 329.8 L 192 333.5 L 208 337.2 L 224 340.9 L 240 344.7 L 256 348.4 L 272 351.9 L 288 355.3 L 304 358.4 L 320 361.2 L 336 363.7 L 352 365.8 L 368 367.5 L 384 368.8 L 400 369.6 L 416 370.0 L 432 369.9 L 448 369.3 L 464 368.2 L 480 366.7 L 496 364.8 L 512 362.5 L 528 359.8 L 544 356.9 L 560 353.6 L 576 350.2 L 592 346.5 L 608 342.8 L 624 339.1 L 640 335.3 L 656 331.6 L 672 328.1 L 688 324.7 L 704 321.6 L 720 318.8 L 736 316.3 L 752 314.2 L 768 312.5 L 784 311.2 L 800 310.4 L 816 310.0 L 832 310.1 L 848 310.7 L 864 311.8 L 880 313.3 L 896 315.2 L 912 317.5 L 928 320.2 L 944 323.1 L 960 326.4 L 976 329.8 L 992 333.5 L 1008 337.2 L 1024 340.9 L 1040 344.7 L 1056 348.4 L 1072 351.9 L 1088 355.3 L 1104 358.4 L 1120 361.2 L 1136 363.7 L 1152 365.8 L 1168 367.5 L 1184 368.8 L 1200 369.6 L 1216 370.0 L 1232 369.9 L 1248 369.3 L 1264 368.2 L 1280 366.7 L 1296 364.8 L 1312 362.5 L 1328 359.8 L 1344 356.9 L 1360 353.6 L 1376 350.2 L 1392 346.5 L 1408 342.8 L 1424 339.1 L 1440 335.3 L 1456 331.6 L 1472 328.1 L 1488 324.7 L 1504 321.6 L 1520 318.8 L 1536 316.3 L 1552 314.2 L 1568 312.5 L 1584 311.2 L 1600 310.4 L 1616 310.0 L 1632 310.1 L 1648 310.7 L 1664 311.8 L 1680 313.3 L 1696 315.2 L 1712 317.5 L 1728 320.2 L 1744 323.1 L 1760 326.4 L 1776 329.8 L 1792 333.5 L 1808 337.2 L 1824 340.9 L 1840 344.7 L 1856 348.4 L 1872 351.9 L 1888 355.3 L 1904 358.4 L 1920 361.2 L 1936 363.7 L 1952 365.8 L 1968 367.5 L 1984 368.8 L 2000 369.6 L 2016 370.0 L 2032 369.9 L 2048 369.3 L 2064 368.2 L 2080 366.7 L 2096 364.8 L 2112 362.5 L 2128 359.8 L 2144 356.9 L 2160 353.6 L 2176 350.2 L 2192 346.5 L 2208 342.8 L 2224 339.1 L 2240 335.3 L 2256 331.6 L 2272 328.1 L 2288 324.7 L 2304 321.6 L 2320 318.8 L 2336 316.3 L 2352 314.2 L 2368 312.5 L 2384 311.2 L 2400 310.4 L 2416 310.0 L 2432 310.1 L 2448 310.7 L 2464 311.8 L 2480 313.3 L 2496 315.2" pathLength="1"/>
+                    <g class="river__dots"><g style="--i: 0"><circle class="river-dot-ring" cx="220" cy="340" r="15"/><circle class="river-dot" cx="220" cy="340" r="5"/></g><g style="--i: 1"><circle class="river-dot-ring" cx="620" cy="340" r="15"/><circle class="river-dot" cx="620" cy="340" r="5"/></g><g style="--i: 2"><circle class="river-dot-ring" cx="1020" cy="340" r="15"/><circle class="river-dot" cx="1020" cy="340" r="5"/></g><g style="--i: 3"><circle class="river-dot-ring" cx="1420" cy="340" r="15"/><circle class="river-dot" cx="1420" cy="340" r="5"/></g><g style="--i: 4"><circle class="river-dot-ring" cx="1820" cy="340" r="15"/><circle class="river-dot" cx="1820" cy="340" r="5"/></g><g style="--i: 5"><circle class="river-dot-ring" cx="2220" cy="340" r="15"/><circle class="river-dot" cx="2220" cy="340" r="5"/></g></g>
+                  </svg>
+          <article class="river-card river-card--up" data-side="up" style="--x: 70px; --i: 0;">
+            <div class="river-card__meta"><time>2025.08.02</time><span>起点</span></div>
+            <h3 class="river-card__title">Field Notes 开始更新</h3>
+            <p>把散落在各处的技术笔记和项目思考，收进一个属于自己的地方。</p>
+            <span class="river-card__pin" aria-hidden="true"></span>
+          </article>
+          <article class="river-card river-card--down" data-side="down" style="--x: 470px; --i: 1;">
+            <div class="river-card__meta"><time>2026.12.15</time><span>写作</span></div>
+            <h3 class="river-card__title">写下《你好，云墨》</h3>
+            <p>世界很大，先从写下一篇文章开始。</p>
+            <span class="river-card__pin" aria-hidden="true"></span>
+          </article>
+          <article class="river-card river-card--up" data-side="up" style="--x: 870px; --i: 2;">
+            <div class="river-card__meta"><time>2026.12</time><span>工具</span></div>
+            <h3 class="river-card__title">云墨博客工作台 1.0</h3>
+            <p>本地优先的写作、整理与发布流程，Windows 与 Android 双端共用同一套数据。</p>
+            <span class="river-card__pin" aria-hidden="true"></span>
+          </article>
+          <article class="river-card river-card--down" data-side="down" style="--x: 1270px; --i: 3;">
+            <div class="river-card__meta"><time>2026.12</time><span>站点</span></div>
+            <h3 class="river-card__title">个人站上线</h3>
+            <p>项目、手记与音乐，终于被放进了同一个地方。</p>
+            <span class="river-card__pin" aria-hidden="true"></span>
+          </article>
+          <article class="river-card river-card--up" data-side="up" style="--x: 1670px; --i: 4;">
+            <div class="river-card__meta"><time>2026.12</time><span>音乐</span></div>
+            <h3 class="river-card__title">接上 MoeKoe 核心</h3>
+            <p>设备注册、签名搜索、HTTPS 流代理，以及失败时能退回的兼容路径。</p>
+            <span class="river-card__pin" aria-hidden="true"></span>
+          </article>
+          <article class="river-card river-card--down" data-side="down" style="--x: 2070px; --i: 5;">
+            <div class="river-card__meta"><time>现在</time><span>此刻</span></div>
+            <h3 class="river-card__title">多了一间「生活」</h3>
+            <p>说说、影像和这条时间河流，也成了站的一部分。</p>
+            <span class="river-card__pin" aria-hidden="true"></span>
+          </article>
+                </div>
+              </div>
+              <p class="river-end">下一站还没写。先让这条河继续往前流。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox__chrome">
+      <span class="lightbox__index" id="lightboxIndex">01 / 12</span>
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭灯箱">×</button>
+    </div>
+    <figure class="lightbox__figure">
+      <img class="lightbox__image" id="lightboxImage" src="" alt="">
+      <figcaption class="lightbox__caption">
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxNote"></span>
+      </figcaption>
+    </figure>
+    <div class="lightbox__nav">
+      <button type="button" data-lightbox-prev aria-label="上一张">←</button>
+      <button type="button" data-lightbox-next aria-label="下一张">→</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__top">
+      <div>
+        <a class="site-footer__brand" href="index.html">
+          <img src="assets/img/mark.png" width="42" height="42" alt="">
+          <span class="site-footer__name">云墨</span>
+        </a>
+        <p class="site-footer__title">在代码与夜色之间，<br>留一方云墨。</p>
+        <p class="site-footer__desc">页面是手写的静态站，音乐有一颗可选的 Node 后端。没有追踪脚本；只有项目、文字、生活片段，和一些正在听的声音。</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h3>Browse</h3>
+          <a href="index.html">首页</a>
+          <a href="works.html">作品</a>
+          <a href="notes.html">手记</a>
+          <a href="life.html">生活</a>
+          <a href="music.html">音乐 · 酷狗</a>
+          <a href="about.html">关于</a>
+        </div>
+        <div class="footer-group">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/YUNMO-universe" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://yunmo-universe.github.io/" target="_blank" rel="noopener noreferrer">Field Notes</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2025—2026 云墨 / YUNMO</span>
+      <span>Hand-built with HTML, CSS &amp; JavaScript · <a href="#top">回到顶部</a></span>
+    </div>
+  </footer>
+</body>
+</html>

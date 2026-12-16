@@ -1,7 +1,7 @@
 {
   "name": "云墨 · Personal Site",
   "short_name": "云墨",
-  "description": "云墨的个人站：项目、手记与正在听的声音。",
+  "description": "云墨的个人站：项目、手记、生活片段与正在听的声音。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",

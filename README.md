@@ -6,7 +6,7 @@
 
 **在代码与夜色之间，留一方云墨。**
 
-一个个人网站：项目、手记、近况，以及一颗由 **MoeKoe Music 同款核心**驱动的音乐界面。
+一个个人网站：项目、手记、生活片段、近况，以及一颗由 **MoeKoe Music 同款核心**驱动的音乐界面。
 
 [![Live](https://img.shields.io/badge/preview-yunmo--universe.github.io%2Fyunmo--site-1f7667?style=flat-square)](https://yunmo-universe.github.io/yunmo-site/)
 [![MoeKoe core](https://img.shields.io/badge/music-core%20%C2%B7%20KuGouMusicApi%20MIT-c25738?style=flat-square)](https://github.com/MakcRe/KuGouMusicApi)
@@ -17,18 +17,21 @@
 
 ![云墨个人站首页](docs/preview-home.webp)
 
+![生活页：说说、影像与时光](docs/preview-life.webp)
+
 ![酷狗音乐界面](docs/preview-music.webp)
 
 <sub>本地全栈运行时的音乐页；当前 GitHub Pages 线上预览使用静态托管，会显示「兼容模式」。</sub>
 
 ## 这个站
 
-- **首页**：夜色主视觉、项目、手记、音乐与近况。
+- **首页**：夜色主视觉、项目、手记、生活、音乐与近况。
 - **作品**：云墨博客工作台、知栈 KnoStack、LearnHarness Mobile、MoeKoe 核心音乐界面、Field Notes。
-- **手记**：3 篇可读的文章，包含音乐后端升级的工作记录。
+- **手记**：3 篇可读的文章；自动生成目录、移动端目录与阅读进度条。
+- **生活**：说说（便利贴、弹簧悬停、图片灯箱）、影像墙（四组相册扇面展开、分类筛选、灯箱）与时光河流（SVG 路径动画、横向拖拽）。
 - **音乐**：搜索酷狗音乐、选择版本、加入歌单、播放 / 暂停 / 切歌 / 进度 / 音量 / 播放模式。
 - **关于**：云墨的介绍、近况、联系方式与本站说明。
-- 明暗主题、响应式布局、滚动显现、星夜 Canvas、唱片与均衡器动效。
+- 明暗主题、响应式布局、暖纸 / 墨绿玻璃质感、滚动显现、星夜 Canvas、唱片与均衡器动效。
 - 前端没有构建步骤；后端只有一个 Node 服务，专门服务音乐页。
 - 后端不可用时，音乐页自动回退到酷狗公开 Web 接口，网站其余部分保持纯静态。
 
@@ -60,7 +63,7 @@
 
 实现细节：
 
-- **设备注册**：启动时注册设备，把 `KUGOU_API_*` 与 `dfid` 注入后续核心请求；设备标识保存在 `.data/kugou-device.json`，可在多次启动间复用。
+- **设备注册**：启动时注册设备，把 `KUGOU_API_*` 与可用的 `dfid` 注入后续核心请求；设备标识保存在 `.data/kugou-device.json`，可在多次启动间复用。
 - **平台模式**：默认 `platform=lite`（酷狗概念版），与 MoeKoe 的匿名 `free_part` 行为保持一致。
 - **白名单**：只暴露 health、search、resolve、stream 四个读取接口，不开放登录、歌单写入、下载或任意上游路径。
 - **流代理**：音频 CDN 常是 HTTP，直接播放会触发 HTTPS 页面的混合内容限制，因此音频由后端转发。
@@ -118,6 +121,7 @@ Docker：`docker compose up -d`。
 ├── index.html              # 首页
 ├── works.html              # 作品
 ├── notes.html              # 手记列表
+├── life.html               # 生活：说说 / 影像 / 时光
 ├── music.html              # 音乐界面
 ├── about.html              # 关于
 ├── 404.html
@@ -127,7 +131,8 @@ Docker：`docker compose up -d`。
 │   └── music.html
 ├── assets/
 │   ├── css/style.css       # 唯一的设计系统样式表
-│   ├── js/site.js          # 主题、导航、滚动显现、星夜 Canvas
+│   ├── js/site.js          # 主题、导航、滚动显现、文章目录、阅读进度
+│   ├── js/life.js          # 生活页 tabs、灯箱、筛选、时间河流
 │   ├── js/music.js         # 音乐 UI、后端检测与兼容回退
 │   ├── js/music-config.js  # 可选：指向独立部署的音乐后端
 │   ├── img/
@@ -150,7 +155,8 @@ Docker：`docker compose up -d`。
 ## 修改指南
 
 - **改文案 / 页面**：直接编辑对应 `.html`。页面共用 `assets/css/style.css` 与 `assets/js/site.js`。
-- **改手记**：新增一个 `notes/<slug>.html`，再在 `notes.html` 与首页的「手记」区域添加入口。
+- **改手记**：新增一个 `notes/<slug>.html`，再在 `notes.html` 与首页的「手记」区域添加入口。文章里的 `h2[id]` 会自动进入目录。
+- **改说说 / 影像 / 时光**：编辑 `life.html` 里的 `.moment-note`、`.gallery-item`、`.river-card` 区块；页内 tabs 用 `data-life-tab` 关联。
 - **改初始歌单**：编辑 `assets/js/music.js` 顶部的 `initialTracks`。
 - **改音乐后端端口 / 设备**：看 `.env.example`；或直接设置云平台的环境变量。
 - **改 API 地址**：编辑 `assets/js/music-config.js`。
@@ -158,7 +164,8 @@ Docker：`docker compose up -d`。
 
 ## 设计与素材
 
-- 视觉方向参考了 [Kirameku](https://github.com/Xinghongia/Kirameku) 的夜色、玻璃质感与星点，以及 [spring_blogs](https://github.com/RRTiamo/spring_blogs) 的生活档案馆气质；代码、排版和文字是重新写的。
+- 视觉方向参考了 [Kirameku](https://github.com/Xinghongia/Kirameku) 的夜色、玻璃质感与星点，以及 [spring_blogs](https://github.com/RRTiamo/spring_blogs) 的生活档案馆气质；新增的「生活」页参考了 Kirameku 的说说、相册与时间归档思路。代码、排版和文字是重新写的。
+- 这次沿用「静态前端 + Node 音乐后端」架构，没有迁移到 Next.js / FastAPI / PostgreSQL / Vue-Pure-Admin；评论与全内容管理后台也不在本次改造范围内。
 - 字体：`Space Grotesk`、`Instrument Sans`、`JetBrains Mono`（SIL OFL 1.1）。
 - 品牌图形、头像与项目截图来自云墨自己的 GitHub 仓库。
 - 背景星夜、山形、轨道、唱片与知识图谱示意均由 HTML / CSS / SVG / Canvas 现场生成。

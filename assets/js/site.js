@@ -206,3 +206,99 @@ if (starCanvas && starCanvas.getContext) {
 
   window.addEventListener("pagehide", () => cancelAnimationFrame(frame), { once: true });
 }
+
+/* article reading progress + table of contents */
+
+(function initArticleReading() {
+  const articleBody = document.querySelector(".article-body");
+  if (!articleBody) return;
+
+  const articleHead = document.querySelector(".article-head");
+  const aside = document.querySelector(".article-aside");
+  const headings = [...articleBody.querySelectorAll("h2[id]")];
+
+  const progress = document.createElement("div");
+  progress.className = "reading-progress";
+  progress.setAttribute("aria-hidden", "true");
+  const progressBar = document.createElement("span");
+  progress.append(progressBar);
+  document.body.append(progress);
+
+  const buildList = () => {
+    const list = document.createElement("ol");
+    list.className = "article-toc__list";
+    headings.forEach((heading) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "article-toc__link";
+      link.href = `#${heading.id}`;
+      link.dataset.tocTarget = heading.id;
+      link.textContent = heading.textContent.trim();
+      item.append(link);
+      list.append(item);
+    });
+    return list;
+  };
+
+  if (headings.length > 0) {
+    if (aside) {
+      const toc = document.createElement("nav");
+      toc.className = "article-toc";
+      toc.setAttribute("aria-label", "文章目录");
+      const label = document.createElement("p");
+      label.className = "article-toc__label";
+      label.textContent = "On this page";
+      toc.append(label, buildList());
+      aside.insertBefore(toc, aside.firstChild);
+    }
+
+    if (articleHead) {
+      const details = document.createElement("details");
+      details.className = "article-mobile-toc";
+      const summary = document.createElement("summary");
+      summary.textContent = "文章目录 / On this page";
+      details.append(summary, buildList());
+      articleHead.after(details);
+      details.addEventListener("click", (event) => {
+        if (event.target.closest("a")) details.open = false;
+      });
+    }
+  }
+
+  const tocLinks = [...document.querySelectorAll(".article-toc__link")];
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+
+    const rect = articleBody.getBoundingClientRect();
+    const total = Math.max(1, articleBody.offsetHeight - window.innerHeight + 180);
+    const passed = 120 - rect.top;
+    const ratio = Math.min(1, Math.max(0, passed / total));
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+    if (headings.length === 0) return;
+    let activeId = headings[0].id;
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top <= 150) activeId = heading.id;
+      else break;
+    }
+    tocLinks.forEach((link) => {
+      const isActive = link.dataset.tocTarget === activeId;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule, { once: true });
+  update();
+})();

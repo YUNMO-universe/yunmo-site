@@ -188,6 +188,7 @@ process.env.platform = PLATFORM;
 let deviceHeader = "";
 let deviceRegistration = null;
 let lastRegistrationAt = 0;
+let deviceHasDfid = false;
 
 function parseSetCookieHeaders(response) {
   let headers = [];
@@ -227,10 +228,24 @@ async function performRegistration() {
     throw new Error(message);
   }
 
-  const dfid = body?.data?.dfid;
-  if (!dfid) throw new Error("register/dev did not return a dfid");
-  cookies.dfid = dfid;
+  // Kugou has returned status 1 with an empty data list for some IPs while
+  // still issuing the signed KUGOU_API_* cookies. Accept that partial identity:
+  // the core can still search and sign requests, and playback has its own
+  // read-only fallback. Prefer a real dfid whenever one is present.
+  let dfid = body?.data && typeof body.data === "object" ? body.data.dfid : null;
+  if (!dfid && Array.isArray(body?.data)) {
+    const entry = body.data.find((item) => item && typeof item === "object" && typeof item.dfid === "string");
+    if (entry) dfid = entry.dfid;
+  }
+  if (dfid) cookies.dfid = dfid;
 
+  for (const [name, value] of Object.entries(cookies)) {
+    if (!value || value === "undefined" || value === "null") delete cookies[name];
+  }
+  const hasCoreCookies = Boolean(cookies.KUGOU_API_MID || cookies.KUGOU_API_GUID || cookies.dfid);
+  if (!hasCoreCookies) throw new Error("register/dev did not return a usable device identity");
+
+  deviceHasDfid = Boolean(cookies.dfid);
   deviceHeader = Object.entries(cookies)
     .map(([name, value]) => `${name}=${value}`)
     .join("; ");
@@ -583,6 +598,7 @@ app.get("/api/music/health", requireGet, async (req, res) => {
     mode: "moekoe",
     fallback: "legacy",
     deviceRegistered: ready,
+    deviceHasDfid,
     ...(detail ? { detail } : {}),
   });
 });
