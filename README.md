@@ -101,7 +101,7 @@ python3 -m http.server 4173
 这个仓库可以直接作为静态站点根目录发布。
 
 - **GitHub Pages（当前在线预览）**：仓库 `master` 分支根目录已启用 Pages，地址为 <https://yunmo-universe.github.io/yunmo-site/>。
-- **Gitee**：源码同时保存到 [YUNMO-universe/yunmo-site](https://gitee.com/YUNMO-universe/yunmo-site)。该 Gitee 账号尚未绑定手机号，仓库目前为私有；绑定手机号后可改为公开。Gitee Pages 对个人用户的服务目前处于暂停状态；如果后续恢复，可在仓库设置中把 Pages 源设为 `master` 根目录，无需改动任何文件。
+- **Gitee**：源码同步到 [YUNMO-universe/yunmo-site](https://gitee.com/YUNMO-universe/yunmo-site)。如果该链接暂时不可访问，是因为仓库尚未设为公开；站点展示不依赖 Gitee Pages。Gitee Pages 对个人用户的服务当前处于暂停状态；如果后续恢复，可在仓库设置中把 Pages 源设为 `master` 根目录，无需改动任何文件。
 - **其他静态托管**：Cloudflare Pages、Netlify、对象存储静态网站等都可以直接使用本仓库，构建命令留空，输出目录为仓库根目录。
 
 因为所有路径都是相对路径，站点放置在主域名的子路径下也能正常工作。
