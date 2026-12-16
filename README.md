@@ -10,6 +10,7 @@
 
 [![Live](https://img.shields.io/badge/preview-yunmo--universe.github.io%2Fyunmo--site-1f7667?style=flat-square)](https://yunmo-universe.github.io/yunmo-site/)
 [![MoeKoe core](https://img.shields.io/badge/music-core%20%C2%B7%20KuGouMusicApi%20MIT-c25738?style=flat-square)](https://github.com/MakcRe/KuGouMusicApi)
+[![Gitee](https://img.shields.io/badge/source-gitee.com%2FYUNMO--universe%2Fyunmo--site-c25738?style=flat-square)](https://gitee.com/YUNMO-universe/yunmo-site)
 [![HTML](https://img.shields.io/badge/frontend-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f3eee3?style=flat-square)](#)
 
 </div>
@@ -106,7 +107,7 @@ Docker：`docker compose up -d`。
   ```
 
 - **只有静态托管（例如当前 GitHub Pages 预览）**：页面正常，音乐自动进入「兼容模式」。要切到核心模式，把本仓库部署成 Node 服务，再在 `assets/js/music-config.js` 里把 `window.YUNMO_MUSIC_API` 设为后端的 `https://.../api`（后端已支持跨域）。
-- **Gitee**：源码镜像在 [YUNMO-universe/yunmo-site](https://gitee.com/YUNMO-universe/yunmo-site)；访问权限与 Pages 由 Gitee 账号设置决定。当前 Gitee 仓库为私有。
+- **Gitee**：公开源码镜像在 [YUNMO-universe/yunmo-site](https://gitee.com/YUNMO-universe/yunmo-site)。Gitee Pages 暂时无法开通；需要后端时请按上面的 Node / Docker 方式部署。
 
 > 当前在线预览地址仍由 GitHub Pages 提供静态页面，因此除非把后端部署到公网，音乐页会显示「兼容模式」。
 
